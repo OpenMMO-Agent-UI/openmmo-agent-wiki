@@ -46,6 +46,11 @@ whether you need a new client.
   (2026-11-28) — even when every defender is bunched up on one side, raiders
   on the other side keep marching toward the banner instead of freezing in
   place.
+- **Monsters stuck under furniture or Terraclash's sleeping body no longer
+  despawn** (2026-11-28) — the move check now shares the pathfinder's
+  sealed-cell waiver, so a monster trapped inside walks out step by step
+  like a player instead of re-planning the same refused move every tick
+  until it times out; one still outside can't walk in.
 
 **Client**
 
