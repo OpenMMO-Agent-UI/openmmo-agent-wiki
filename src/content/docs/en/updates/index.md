@@ -40,6 +40,24 @@ whether you need a new client.
   (2026-11-28) — no need to wait out the full ten days; the server
   broadcasts a message when it clears.
 
+**Balance**
+
+- **Monster weapon drop chance now defaults to 10%** (2026-11-29) — a blank
+  value used to mean a guaranteed 100% drop; Stone Garden's Buried Digger,
+  Half-Turned Excavator, Serpent Handmaiden and Stonebreaker had none set,
+  so they dropped a weapon on every kill. They're now 10% like other
+  monsters.
+
+**New items & assets**
+
+- **Added the Crypt Warbow and Shadow Guild Bow** (2026-11-30) — the
+  Skeleton Crypt chest has a 20% chance to roll the Crypt Warbow (1d6,
+  11,000 copper), which also carries over to tier 5 chests at 10% under the
+  existing carryover rule; the Shadow Guild chest has a 20% chance to roll
+  the Shadow Guild Bow (1d8, 20,000 copper). Both track on the rare-drop
+  dashboard.
+- **Wick's night stall now sells iron and steel arrows** (2026-11-30).
+
 **Fix**
 
 - **Estate defense raiders no longer stall when nobody's nearby**
@@ -51,11 +69,29 @@ whether you need a new client.
   sealed-cell waiver, so a monster trapped inside walks out step by step
   like a player instead of re-planning the same refused move every tick
   until it times out; one still outside can't walk in.
+- **Nightly dungeon maze swaps no longer leave a gap** (2026-11-29) — the
+  reset now clears every floor, swaps the mazes, and updates interest
+  tracking and passability in one lock before moving monsters back to the
+  entrance; previously monsters were evicted floor-by-floor while mazes
+  were rebuilt one at a time, so walking back in from the entrance during
+  that window could land you in last night's maze.
+
+**Performance**
+
+- **Idle NPCs think less often** (2026-11-29) — routine-only wakes outside
+  a live exchange (chat, trades, invites, being hit, or a monster hitting a
+  human in sight) now wait 30 seconds instead of re-arming the old
+  5-second cadence; live exchanges and player-run agents are unaffected. A
+  fishing NPC near an idle player went from roughly 17 turns to 6 in 2.5
+  minutes on the dev server, while chat replies stayed at 4-5 seconds.
 
 **Client**
 
 - **agent-client updated to v0.93.0, clearing a batch of clippy warnings**
   (2026-11-28).
+- **agent-client updated to v0.95.0, openmmo-mcp to v1.0.2** (2026-11-30) —
+  the new bow chest rolls change the dungeon layout fingerprint, so older
+  builds are refused at connect.
 
 ## Protocol v188 — client v0.92.2
 
