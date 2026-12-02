@@ -19,9 +19,61 @@ whether you need a new client.
 | Performance | Runtime efficiency and load times |
 | Client | Desktop client only; nothing to do with the game server |
 
-## Protocol v189 — client v0.92.2 (current)
+## Protocol v190 — client v0.96.0 (current)
 
-**The live server currently requires v189.**
+**The live server currently requires v190.**
+
+**New system**
+
+- **NPCs no longer offer their own outfits for sale or as a gift**
+  (2026-12-01) — Rica, Karl, Brenna, Halda, Miriel, and Cocoly all lost that
+  interaction; instead, **Linnea**'s clothing shop in Aldermark's square
+  sells those sets directly, each piece priced like the gear it matches:
+  Rica's shopkeeper outfit, Miriel's and Cocoly's two maid uniforms, and the
+  guard's six-piece watch uniform (helmet, hauberk, breeches, gloves, boots,
+  and tabard). The change bumped the protocol to v190, removing
+  `OfferOutfit`, `QueryOutfit`, `RespondOutfitOffer`, `OutfitOffered`, and
+  `OutfitStatus` — older clients and openmmo-mcp builds are refused at
+  connect.
+- **NPCs gained seasonal outfits; Miriel and Cocoly currently wear a Santa
+  outfit for the winter event** (2026-12-02) — `npcs.csv` gained
+  `seasonalEvent` and `seasonalLoadout` columns: when an event starts or
+  ends, the server re-dresses online NPCs and broadcasts the gear change.
+  Any slot the seasonal set leaves empty is dropped entirely (the Santa
+  outfit has no gloves, so Miriel and Cocoly go bare-handed while it's
+  worn). Only Miriel and Cocoly take part so far, for the winter event
+  running November 24 through January 5.
+
+**New items & assets**
+
+- **Added a four-piece women's Santa outfit** (2026-12-02) — a holly
+  bunny-ear headband, red velvet corset, red velvet ruffle skirt, and
+  red-soled lace-up boots, sold at Linnea's clothing shop and also the
+  outfit Miriel and Cocoly wear for the winter event.
+
+**Fix**
+
+- **The gold sink leaderboard no longer breaks on an unregistered expense
+  kind** (2026-12-01) — the `blessing` kind left behind by removing NPC
+  self-sold outfits used to crash the ranking; unnamed kinds now collapse
+  into a single "other" row on both the server and the dashboard.
+
+**Performance**
+
+- **Compressed the union hall's GLB meshes from 2.71 MB to 1.22 MB**
+  (2026-12-01) — Meshopt compression; node names are unaffected.
+- **NPC conversations now reuse one Codex thread per model instead of
+  starting a fresh one each turn, so cached prompt prefixes actually hit**
+  (2026-11-30) — on dev, the cached share rose from 12% to about 77%, and
+  the uncached input sent per turn fell from about 18.5k to 3.9k tokens,
+  cutting the inference cost of each turn.
+
+**Client**
+
+- **agent-client updated to v0.96.0, openmmo-mcp to v1.0.3** (2026-12-02) —
+  shipped alongside the removal of NPC self-sold outfits.
+
+## Protocol v189 — client v0.92.2
 
 **New system**
 

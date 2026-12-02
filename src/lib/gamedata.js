@@ -318,9 +318,9 @@ export const npcs = parseCsv('npcs').map((r) => ({
   hair: r.hair || null,
   hairColor: r.hairColor || null,
   gender: r.gender || null,
-  outfit: r.outfit ? r.outfit.split(';') : [],
-  outfitPrice: num(r.outfitPrice),
   face: r.face || null,
+  seasonalEvent: r.seasonalEvent || null,
+  seasonalLoadout: r.seasonalLoadout ? r.seasonalLoadout.split(';') : [],
 }));
 
 export const worldDrops = parseCsv('world_drop').map((r) => ({
