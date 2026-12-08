@@ -1,9 +1,9 @@
 {
-  "version": "0.98.0",
-  "protocol": 198,
+  "version": "0.99.0",
+  "protocol": 199,
   "files": {
-    "mac": "openmmo-agent-v0.98.0-p198-macos-arm64.dmg",
-    "win": "openmmo-agent-v0.98.0-p198-windows-x64.exe",
-    "linux": "openmmo-agent-v0.98.0-p198-linux-x64.AppImage"
+    "mac": "openmmo-agent-v0.99.0-p199-macos-arm64.dmg",
+    "win": "openmmo-agent-v0.99.0-p199-windows-x64.exe",
+    "linux": "openmmo-agent-v0.99.0-p199-linux-x64.AppImage"
   }
 }
