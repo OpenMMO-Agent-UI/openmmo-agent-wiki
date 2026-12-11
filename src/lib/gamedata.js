@@ -219,6 +219,8 @@ export const monsters = parseCsv('monsters').map((r) => {
     ambushRange: num(r.ambushRange),
     /** Trails its body along its neck's path instead of swinging as a rigid whole; 'locomotion' keeps the head/torso aiming at the target while only the tail trails (data-src/monsters.csv bodyTrail). */
     bodyTrail: r.bodyTrail === 'locomotion' ? 'locomotion' : bool(r.bodyTrail),
+    /** Weapon tags that deal bonus damage to this monster, e.g. 'blunt' or 'blunt|pickaxe' (data-src/monsters.csv weakness). */
+    weakness: (r.weakness || '').split('|').filter(Boolean),
   };
 });
 
@@ -321,6 +323,8 @@ export const npcs = parseCsv('npcs').map((r) => ({
   face: r.face || null,
   seasonalEvent: r.seasonalEvent || null,
   seasonalLoadout: r.seasonalLoadout ? r.seasonalLoadout.split(';') : [],
+  /** Role at the hiring office: 'manager' runs it, 'maid' and 'mercenary' are hireable (data-src/npcs.csv maidOffice). */
+  maidOffice: r.maidOffice || null,
 }));
 
 export const worldDrops = parseCsv('world_drop').map((r) => ({

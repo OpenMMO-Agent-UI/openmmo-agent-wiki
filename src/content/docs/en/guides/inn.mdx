@@ -105,3 +105,30 @@ holly bunny-ear headband, red velvet corset, ruffle skirt, and red-soled
 lace-up boots — and go bare-handed, since the Santa outfit has no gloves.
 They change back automatically once the tree comes down. The seasonal
 outfit is issued gear, not for sale.
+
+## Hearty Soup: win back part of what death cost you (protocol v191)
+
+Dying costs 15% of your progress toward the next level (see
+[Combat](../combat/) "Death penalty"). Within 10 minutes of waking, before
+you fight again, ask a maid for a bowl of {itemName('inn_soup')}. Eating it
+attaches a recovery buff:
+
+- From then on you win back **1% of the lost XP every minute**, up to
+  **60%** over the full 60 minutes.
+- Lying in bed runs it 1.2x faster, so the full 60-minute track finishes in
+  50 minutes.
+- Starting a fight for any reason — landing a hit or taking one — ends the
+  buff immediately. You keep whatever's already been returned; the rest is
+  gone for good.
+- The 10-minute window to eat the soup runs on real time and keeps ticking
+  even if you disconnect; it doesn't tick while you're dead.
+- Only one death's worth of recovery is tracked at a time — die again
+  before eating the soup and the earlier share is replaced, not stacked.
+
+A status-bar icon counts down the eating window before you eat, then
+tracks the recovery progress afterward; hover it for the rules.
+
+Waking on your own estate's aid cot works the same way — see the
+[Hiring Office](../hiring-office/) guide for hiring a maid whose
+{itemName('maid_soup')} caps recovery a bit higher (65% vs. 60% for the
+inn).

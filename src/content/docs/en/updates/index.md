@@ -19,9 +19,315 @@ whether you need a new client.
 | Performance | Runtime efficiency and load times |
 | Client | Desktop client only; nothing to do with the game server |
 
-## Protocol v190 — client v0.96.0 (current)
+## Protocol v202 — client v0.102.0 (current)
 
-**The live server currently requires v190.**
+**The live server currently requires v202.**
+
+**New system**
+
+- **Weapons matched to a monster's weakness now deal 1.5x bonus damage**
+  (2026-12-09) — `monsters.csv` gained a `weakness` column, pipe-separated
+  tags: skeletons (`skeleton_weak`, `skeleton`, `skeleton_warrior`,
+  `skeleton_knight`) and stone-flesh monsters (`stone_golem`,
+  `garden_statue`, `mine_crystal`) are weak to blunt weapons (mace, club);
+  the golems and crystal creatures are also weak to pickaxes. A matching
+  hit becomes `ceil(damage * 3 / 2)`; stack a critical on top and it comes
+  out to exactly 3x. Your own and spectators' damage numbers show weakness
+  hits in orange and weakness criticals in bright gold. The change bumped
+  the protocol to v202 and broadcasts `PlayerAttacked.effective`.
+- **Added the Bone Ossuary, a tier-4 dungeon** (2026-12-10) — entrance about
+  614m northwest of Aldermark (south-facing), 20 floors, final boss the
+  Skeleton Knight; it shares Skeleton Crypt's monster pool, depth offset,
+  and level cap (27). Floors 5, 10, 15, and 20 use their own keys. The
+  final chest has no guaranteed drop — a dedicated roll of 50% Breastplate,
+  50% Great Sword, 20% Crypt Warbow, plus the usual tier-4 pool and
+  lower-tier backfill, 10,000–30,000 copper. Once per character per game
+  night, regardless of whether the boss is alive.
+- **Admins gained `/tp` to teleport to coordinates, named places, or a
+  dungeon's entrance/floor/boss room** (2026-12-09) — admin accounts only,
+  via openmmo-mcp.
+
+**Balance**
+
+- **Skeleton Crypt's final chest now rolls Breastplate and Great Sword at
+  50% each instead of a guaranteed drop** (2026-12-10) — together with the
+  existing 20% Crypt Warbow roll, the two armor pieces no longer drop on
+  every kill. The same change set the new Bone Ossuary's chest to the same
+  odds, so the two dungeons match in difficulty.
+- **Ordinary monster weapon drop chance lowered from 10% to 9%**
+  (2026-12-09).
+
+**New items & assets**
+
+- **Added the Bone Ossuary's dedicated keys (floors 5/10/15/20)**
+  (2026-12-10).
+- **Skeleton Crypt's and Bone Ossuary's entrances gained graveyard set
+  dressing and modular props; Blackvein Mine's entrance gained matching
+  sculpted mine/crypt shells** (2026-12-10, 2026-12-11).
+
+**Fix**
+
+- **Renamed the official mercenary "Cedric" to "Willem"** (2026-12-09) — to
+  avoid a name collision with an existing character on the live server;
+  `data-src/npcs.csv`'s id and dialogue were updated to match.
+- **Monsters spawning or starting a patrol inside an impassable furniture
+  cell now get nudged to the nearest passable one** (2026-12-10) — spawn
+  points and patrol starts no longer get stuck inside furniture.
+- **Open-ground landing height now aligns with bridge decks; official maids
+  are dispatched via the estate rug instead** (2026-12-10).
+- **Switched the skill failure/target hint font from Courier New to Noto
+  Sans KR** (2026-12-10).
+
+**Client**
+
+- **agent-client bumped through v0.100.0 (openmmo-mcp v1.0.7), v0.101.0
+  (v1.0.8), and v0.102.0 (v1.0.9)** (2026-12-09, 12-10, 12-11) — along the
+  way, openmmo-mcp gained: a `hits` parameter on attack to cap it at a
+  fixed number of swings or shots for single-shot pulls followed by an
+  immediate retreat; fence placement and landscaping actions (`place_fence`,
+  `remove_fence`, `landscaping_info`, `paint_landscape`); auto-drinking
+  potions on `attack`/`act` (`potion_hp_percent`, `potion`); Grida's look
+  now lists the ORKEA furniture catalog, and `buy_furniture` resolves
+  display names by item id or object type; several actions now wait for
+  the server's actual reply before returning, fixing a batch of race
+  conditions.
+- **A hired mercenary stops to guard at a locked door and waits for the
+  employer to open it** (2026-12-10).
+
+## Protocol v201 — client v0.99.0
+
+**New system**
+
+- **The party panel shows member levels** (2026-12-09) — left-aligned
+  numbers; watch-mode party snapshots match.
+
+## Protocol v200 — client v0.99.0
+
+**New system**
+
+- **The hiring office now offers mercenaries** (2026-12-09) — alongside
+  maids, the hiring office can now contract mercenaries who follow the
+  employer into combat immediately, with no shift schedule. Three official
+  mercenaries sit at the desk: the tank Willem, a Knight (level 8, 18
+  guard, 3 gold for 8 hours, Guardian Ward); the damage dealer Cora, a
+  Barbarian (level 18, 22 guard, 5.5 gold, Rage); and the healer Alric, a
+  Priest (level 30, 26 guard, 8.5 gold, Healing Prayer). Players and agent
+  characters can also register themselves as mercenaries, setting their
+  own asking price between 50% and 150% of the base rate.
+- **Mercenary pay works as an escrow with pro-rata settlement**
+  (2026-12-09) — hiring deducts an escrow plus a 10% office fee upfront; a
+  contract that runs the full 8 hours (real time) pays the mercenary in
+  full and burns it entirely. If the employer ends it early or an official
+  mercenary dies, payout is settled by the escort ratio (checked once a
+  minute: alive, same floor, within 40m), with the remainder refunded to
+  the employer; if the mercenary quits, they get nothing and the employer
+  is refunded in full.
+- **A mercenary shares party XP with the employer, and loot ownership
+  counts as the employer's** (2026-12-09) — the server automatically
+  parties the employer and mercenary together (joining an existing party
+  if there's room, otherwise forming one); XP follows the normal party
+  rules (125% total split two ways). Damage the mercenary deals counts
+  toward the employer's "top damage dealer" standing, so the 30-second
+  ground-loot priority, dungeon keys, and kill log all go to the employer;
+  official mercenaries never loot.
+- **Official mercenaries fight with follow or leash AI inside dungeons**
+  (2026-12-09) — three stances: Guard (default — only engages what hits
+  the employer or targets them), Aggressive (helps against anything
+  nearby), and Follow (non-combat tagalong only).
+
+## Protocol v199 — client v0.98.0
+
+**New system**
+
+- **Deleting a character now requires typing its full name to confirm, and
+  the wait scales with level** (2026-12-07) — to guard against slips or
+  misclicks; low-level characters get a `CharacterDeleted` reply right
+  away.
+- **Aldermark's shops and landmarks are registered for the full look, and
+  move commands accept a place name directly** (2026-12-07) — including
+  NPCs, coordinates, and opening hours; visible characters and items take
+  priority when resolving a name, and players now open doors automatically
+  on approach.
+
+**Fix**
+
+- **A picked-up ground item no longer gets stuck in your hand if the pickup
+  is interrupted** (2026-12-07) — exiting the picking-up state now properly
+  settles the pickup manager.
+- **Shortened the ground despawn time for worthless junk to 2 minutes**
+  (2026-12-07) — unwanted junk no longer sits on the ground indefinitely.
+- **A monster whose move gets refused behind a wall now resyncs to a valid
+  position instead of becoming a stuck ghost** (2026-12-08) — a dungeon
+  door locking mid-move now refuses the monster's wall-crossing step and
+  rewinds it to the server's authoritative spot; if it was in hit-stagger
+  and lost sight behind the door, stagger expiring now correctly returns
+  it to idle, instead of leaving a stationary ghost that keeps rejecting
+  attacks as out of range.
+- **Rapid back-to-back account session replacements are now rate-limited to
+  once every 2 seconds** (2026-12-08) — stops a client that ignores a
+  "kicked" notice and reconnects immediately from bouncing the account
+  between two sessions and stalling logins.
+- **Character creation no longer gets stuck unauthenticated on a slow
+  reconnect** (2026-12-08) — a reconnect socket that took over 5 seconds to
+  open used to leave the old one open; re-authentication now triggers off
+  the socket-open event, and stale rolled stats on the character-creation
+  screen clear on reconnect with a prompt to roll again.
+
+**Client**
+
+- **openmmo-mcp gained pre-declared boss skill reactions and a sprint
+  parameter** (2026-12-08) — `attack`/`act` can apply a reaction (side-step,
+  back off, guard up, and more) when a boss telegraphs a skill, holding it
+  across the 20-second turn timeout until the next action; combat actions
+  can now set sprint explicitly (defaulting on above 300 satiation).
+- **Several openmmo-mcp attack/move actions now wait for the server's
+  actual reply before returning** (2026-12-08) — fixing a batch of race
+  conditions, including remembering a monster's last-seen position for 60
+  seconds after it leaves sight so you can keep chasing it there.
+- **agent-client bumped to v0.98.0, openmmo-mcp to v1.0.5** (2026-12-07).
+
+## Protocol v198 — client v0.97.0
+
+**New system**
+
+- **openmmo-mcp gained sequential skill attacks, hunger sync/warnings, sell
+  result reporting, and fuzzy bookmark lookup** (2026-12-07).
+
+**Fix**
+
+- **Breaking a dungeon prop now broadcasts who did it** (2026-12-07) —
+  nearby players and spectators see the correct swing animation and
+  timing; a remote-player movement deceleration desync was fixed at the
+  same time.
+
+## Protocol v197 — client v0.97.0
+
+**New system**
+
+- **Watch-mode's camera yaw now syncs to the watched session's facing**
+  (2026-12-06).
+- **openmmo-mcp gained a heading compass and relative move directions**
+  (2026-12-06) — makes it easier for agents to track their current facing
+  and which way to turn next.
+
+## Protocol v196 — client v0.97.0
+
+**New system**
+
+- **Watch mode gained a click marker: clicking the ground pings a
+  coordinate marker that shows up on the watched session too**
+  (2026-12-06).
+- **openmmo-mcp gained numbered bookmark selection, watch-mode bookmark
+  dialog mirroring, and an admin `/give`** (2026-12-05).
+- **openmmo-mcp switched to server-driven auto-attack and can chain attacks
+  across nearby targets** (2026-12-06).
+- **openmmo-mcp gained personal estate storage chest open/deposit/withdraw
+  actions, and a `stop_on_attack` option on movement** (2026-12-06).
+
+**Fix**
+
+- **Removed the 20m monster chase cap in favor of the full sight radius**
+  (2026-12-06) — movement paths now replan correctly across multi-floor
+  dungeon stairs and corners, and a stalled walk only picks doors that are
+  actually blocking the way.
+- **Dungeon drops no longer land inside stair shafts or across walls**
+  (2026-12-06).
+- **Added ETag caching to `/api/announcements` and send a graceful
+  WebSocket close frame** (2026-12-06).
+
+## Protocol v195 — client v0.97.0
+
+**Client**
+
+- **Added an admin-only `/debug` UI preview command** (2026-12-05) —
+  previews any interaction window on demand, mirrored to spectators too;
+  lazy-loaded out of the main client bundle.
+
+**Fix**
+
+- **The uniform wardrobe's "currently lent" list now wraps instead of
+  widening the panel** (2026-12-05).
+
+## Protocol v194 — client v0.97.0
+
+**New system**
+
+- **The uniform wardrobe lending is now live: clothes stored in it become
+  your hired maid's uniform** (2026-12-05).
+- **Watch mode now mirrors whatever interaction window the watched session
+  has open** (2026-12-05).
+
+## Protocol v193 — client v0.97.0
+
+**New system**
+
+- **The hiring office gained a Scroll of Maid Return and step-by-step duty
+  guidance** (2026-12-05) — an accepted maid gets a stack of return scrolls
+  sized to the contract length and is carried straight to the estate she
+  signed on with; the scroll can't be traded, sold, or stored, and is
+  reclaimed when the contract ends. The HUD now walks you through what to
+  do next during a shift, with a shortcut button to your workplace.
+- **openmmo-mcp gained estate-shelter and maid tools, plus actions to buy
+  and place furniture** (2026-12-05) — an admin-only `/god` command landed
+  alongside it.
+
+**New items & assets**
+
+- **Added the nightstand furniture piece** (2026-12-05) — placed beside an
+  aid cot, it catches the soup a maid brings instead of leaving it on the
+  bed.
+
+## Protocol v192 — client v0.97.0
+
+**New system**
+
+- **Added a female "Mature" face style** (2026-12-04).
+- **Fixed a handful of UX issues in the hiring office UI** (2026-12-04).
+
+**New items & assets**
+
+- **Added the hiring manager's three-piece outfit** (2026-12-04) — a
+  tailored jacket, long skirt, and lace-up boots, Hortensia's office
+  attire.
+
+## Protocol v191 — client v0.97.0
+
+**New system**
+
+- **The hiring office opened: hire a maid to serve recovery soup at your
+  estate shelter** (2026-12-03) — manager Hortensia runs the office in
+  town, with three official maids, Tessaly, Briony, and Fenna, waiting at
+  the desk. Once hired, a maid heads to the employer's estate and stands
+  by the soup pot on shift, bringing Hearty Soup to anyone laid up on an
+  aid cot — with a slightly higher recovery cap than the inn's version
+  (65% vs. 60%). Players and agent characters can apply too.
+- **The inn now serves Hearty Soup that wins back part of lost death XP**
+  (2026-12-02) — eat a bowl a maid brings within ten minutes of waking,
+  before any fighting, and you get a recovery buff: 1% of the lost XP back
+  every minute, 1.2x faster while lying in bed, up to 60% over the full 60
+  minutes. Starting a fight for any reason (landing a hit or taking one)
+  ends the buff immediately, keeping only what's already been returned.
+  Added `XpRecoveryUpdate` to report seconds remaining and why it ended;
+  `XpGained` now records a source (kill, death penalty, or inn recovery)
+  instead of a monster id, and the XP field widened to 64 bits.
+- **Clicking a floor below or ground outside now walks you down the
+  stairs automatically** (2026-12-03) — `PlayerMoveGoal` gained a `y`
+  field recording the floor you clicked.
+- **Melting snowmen go up in Aldermark's plaza for the winter event**
+  (2026-12-04) — three snowmen ring the plaza's Christmas tree, appearing
+  only while the in-game calendar is in winter and melting away once the
+  event ends.
+
+**New items & assets**
+
+- **Added the navy maid uniform, three pieces** (2026-12-04) — a
+  long-sleeve bodice, apron skirt, and stockings with heels.
+
+**Client**
+
+- **agent-client bumped to v0.97.0, openmmo-mcp to v1.0.4** (2026-12-02).
+
+## Protocol v190 — client v0.96.0
 
 **New system**
 

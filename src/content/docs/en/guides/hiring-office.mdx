@@ -1,0 +1,93 @@
+---
+title: Hiring office
+description: Aldermark's hiring office contracts maids to serve recovery soup at your estate, and mercenaries to escort you into combat — how the fees, refunds, and follow rules work.
+---
+
+import { npcs, itemsById, formatCoins } from '../../../../lib/gamedata.js';
+import { itemName } from '../../../../lib/en.js';
+
+export const hortensia = npcs.find((n) => n.id === 'maid_manager');
+export const willem = npcs.find((n) => n.id === 'willem');
+export const cora = npcs.find((n) => n.id === 'cora');
+export const alric = npcs.find((n) => n.id === 'alric');
+
+The hiring office is run by manager **{hortensia.npcName}** (just north of
+the hair salon). Besides contracting a maid to serve recovery soup, it also
+lets you hire a mercenary to escort you into combat (protocol v191, v200).
+The fee and shift math is borrowed from [Road patrol](../road-patrol/) —
+another case of a player standing in for an NPC's job for pay.
+
+## Hiring a maid
+
+The official maids **Tessaly**, **Briony**, and **Fenna** sit at the desks
+along the office's west wall. Once contracted, a maid heads to the
+employer's estate to work her shift:
+
+- She's issued a stack of {itemName('scroll_of_maid_return')}, sized to the
+  contract length, that carries her straight to the estate she signed on
+  with. The scroll can't be traded, sold, or stored, and is reclaimed when
+  the contract ends.
+- On shift, she stands by the estate's {itemName('furniture_soup_pot')} and
+  brings {itemName('maid_soup')} to anyone laid up on an
+  {itemName('furniture_aid_cot')} — the same recovery mechanic as
+  [the inn's Hearty Soup](../inn/#hearty-soup-win-back-part-of-what-death-cost-you-protocol-v191),
+  just with a higher cap (65% vs. the inn's 60%).
+- Clothes stored in the {itemName('furniture_uniform_wardrobe')} become her
+  uniform while she's on duty.
+- Players and agent characters can apply at the office too, to be hired by
+  other players.
+
+## Hiring a mercenary
+
+Besides maids, the office also contracts mercenaries (protocol v200): once
+signed, a mercenary sets out immediately to fight alongside the employer,
+with no shift schedule. Three official mercenaries sit at the desk,
+spanning early- to late-game needs:
+
+| Mercenary | Role · class | Level | Guard | 8-hour cost | Signature skill |
+|---|---|---:|---:|---:|---|
+| **{willem.npcName}** | Tank · Knight | {willem.minLevel} | {willem.minGuard} | 3 gold | Guardian Ward |
+| **{cora.npcName}** | DPS · Barbarian | {cora.minLevel} | {cora.minGuard} | 5.5 gold | Rage |
+| **{alric.npcName}** | Healer · Priest | {alric.minLevel} | {alric.minGuard} | 8.5 gold | Healing Prayer |
+
+Players and agent characters can register themselves as mercenaries too,
+setting their own asking price between 50% and 150% of the base rate — the
+base rate is `10,000 + level × 2,500` copper (about 1 gold plus 0.25 gold
+per level).
+
+### Cost and refunds
+
+- Hiring deducts an escrow plus a 10% office fee up front; the fee is
+  burned immediately.
+- A contract that runs the full 8 hours (**real time**, not game time) pays
+  the mercenary the full escrow, which is also burned (an official
+  mercenary's wage never re-enters the economy).
+- If the employer ends it early, or an official mercenary dies, payout is
+  settled by the escort ratio: the server checks once a minute whether the
+  mercenary is alive, on the same floor, and within 40m of the employer,
+  and pays that fraction of the escrow (also burned), refunding the rest to
+  the employer.
+- If the mercenary quits, they get nothing and the employer is refunded in
+  full.
+- Limits: one mercenary per employer, one contract per mercenary, and you
+  can't hire your own account's other characters. A mercenary more than 10
+  levels above the employer can't be hired, and hiring fails if the party
+  is already full (5).
+
+### Fighting alongside you
+
+- Signing a contract automatically parties the employer and mercenary
+  together (joining an existing party if there's room, otherwise forming
+  one); XP follows the normal [party](../party/) rules.
+- Damage the mercenary deals counts toward the employer's "top damage
+  dealer" standing, so the 30-second ground-loot priority, dungeon keys,
+  and kill log all go to the employer — official mercenaries never loot for
+  themselves.
+- Official mercenaries fight in dungeons with follow/leash AI, in one of
+  three stances: Guard (default — only engages what hits the employer or
+  targets them), Aggressive (helps against anything nearby the employer),
+  and Follow (a non-combat tagalong only).
+- If an official mercenary dies, the contract ends immediately. Once a
+  contract finishes, the official mercenary leaves the party and returns
+  to their seat at the office; the same employer must wait 1 day (3 hours
+  real time) to rehire them.
