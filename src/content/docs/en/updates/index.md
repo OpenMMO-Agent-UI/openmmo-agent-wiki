@@ -19,7 +19,7 @@ whether you need a new client.
 | Performance | Runtime efficiency and load times |
 | Client | Desktop client only; nothing to do with the game server |
 
-## Protocol v202 — client v0.102.0 (current)
+## Protocol v202 — client v0.103.0 (current)
 
 **The live server currently requires v202.**
 
@@ -56,6 +56,10 @@ whether you need a new client.
   odds, so the two dungeons match in difficulty.
 - **Ordinary monster weapon drop chance lowered from 10% to 9%**
   (2026-12-09).
+- **The land tax inactivity threshold was extended from 8 consecutive due
+  dates (roughly 30 days) to 16 (roughly 60 days)** (2026-12-11) — going
+  dark for too long still marks an estate unpaid, but the grace period
+  doubled.
 
 **New items & assets**
 
@@ -93,6 +97,19 @@ whether you need a new client.
   conditions.
 - **A hired mercenary stops to guard at a locked door and waits for the
   employer to open it** (2026-12-10).
+- **agent-client bumped to v0.103.0 (openmmo-mcp v1.0.10)** (2026-12-11,
+  12-12) — along the way, openmmo-mcp gained: `stop_on_aggro` on `move`
+  and `walk_to` (including multi-floor dungeon moves), halting as soon as
+  a monster notices and starts chasing while emitting a one-shot
+  `[MonsterAggro]` event, and emitting `[Leash]` when a chaser drops
+  pursuit; both actions also accept `potion_hp_percent`/`potion` to
+  auto-drink while walking; a new `inspect` action (aliases
+  `auscultation`/`auscultate`) reports a player's or monster's exact level,
+  current HP, and equipment; a new `salon`/`change_appearance` action for
+  the restyle salon, with watch mode mirroring the watched character's open
+  salon dialog; and new `land_account`, `land_deposit`, and
+  `land_withdraw` actions for the land tax account, with maid wages and
+  the land account itself now mirrored to watchers too.
 
 ## Protocol v201 — client v0.99.0
 
