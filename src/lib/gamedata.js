@@ -325,6 +325,8 @@ export const npcs = parseCsv('npcs').map((r) => ({
   seasonalLoadout: r.seasonalLoadout ? r.seasonalLoadout.split(';') : [],
   /** Role at the hiring office: 'manager' runs it, 'maid' and 'mercenary' are hireable (data-src/npcs.csv maidOffice). */
   maidOffice: r.maidOffice || null,
+  /** Official mercenary's fixed 8-hour wage in copper (data-src/npcs.csv mercenaryRate). */
+  mercenaryRate: num(r.mercenaryRate),
 }));
 
 export const worldDrops = parseCsv('world_drop').map((r) => ({

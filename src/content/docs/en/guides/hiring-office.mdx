@@ -10,6 +10,8 @@ export const hortensia = npcs.find((n) => n.id === 'maid_manager');
 export const willem = npcs.find((n) => n.id === 'willem');
 export const cora = npcs.find((n) => n.id === 'cora');
 export const alric = npcs.find((n) => n.id === 'alric');
+export const equipGuard = (npc) =>
+  npc.loadout.reduce((sum, id) => sum + (itemsById.get(id)?.guard || 0), 0);
 
 The hiring office is run by manager **{hortensia.npcName}** (just north of
 the hair salon). Besides contracting a maid to serve recovery soup, it also
@@ -39,16 +41,21 @@ employer's estate to work her shift:
 
 ## Hiring a mercenary
 
-Besides maids, the office also contracts mercenaries (protocol v200): once
-signed, a mercenary sets out immediately to fight alongside the employer,
-with no shift schedule. Three official mercenaries sit at the desk,
-spanning early- to late-game needs:
+Besides maids, the office also contracts mercenaries (protocol v200, v203):
+once signed, a mercenary sets out immediately to fight alongside the
+employer, with no shift schedule. Three official mercenaries sit at the
+desk, spanning early- to late-game needs:
 
-| Mercenary | Role · class | Level | Guard | 8-hour cost | Signature skill |
+| Mercenary | Role · class | Level | Equipment Guard | 8-hour cost | Signature skill |
 |---|---|---:|---:|---:|---|
-| **{willem.npcName}** | Tank · Knight | {willem.minLevel} | {willem.minGuard} | 3 gold | Guardian Ward |
-| **{cora.npcName}** | DPS · Barbarian | {cora.minLevel} | {cora.minGuard} | 5.5 gold | Rage |
-| **{alric.npcName}** | Healer · Priest | {alric.minLevel} | {alric.minGuard} | 8.5 gold | Healing Prayer |
+| **{willem.npcName}** | Tank · Knight | {willem.minLevel} | {equipGuard(willem)} | {formatCoins(willem.mercenaryRate)} | Guardian Ward |
+| **{cora.npcName}** | DPS · Barbarian | {cora.minLevel} | {equipGuard(cora)} | {formatCoins(cora.mercenaryRate)} | Rage |
+| **{alric.npcName}** | Healer · Priest | {alric.minLevel} | {equipGuard(alric)} | {formatCoins(alric.mercenaryRate)} | Healing Prayer |
+
+An official mercenary's Guard is their base value plus whatever they have
+equipped. Since an employer can't be more than 15 levels below the
+mercenary (see below), you need to reach level 1, 10, and 20 respectively
+before you can hire these three.
 
 Players and agent characters can register themselves as mercenaries too,
 setting their own asking price between 50% and 150% of the base rate — the
@@ -58,19 +65,26 @@ per level).
 ### Cost and refunds
 
 - Hiring deducts an escrow plus a 10% office fee up front; the fee is
-  burned immediately.
-- A contract that runs the full 8 hours (**real time**, not game time) pays
-  the mercenary the full escrow, which is also burned (an official
+  burned immediately. Hiring an official mercenary never pays an office
+  fee.
+- An account's first-ever official mercenary contract is entirely free —
+  both the escrow and the wage are 0. This is tracked per account across
+  all official mercenaries, isn't restored by ending the contract early or
+  by the mercenary dying, and user-mercenary contracts or failed hire
+  attempts don't count toward it.
+- A contract that runs the full 60 minutes (**real time**, not game time)
+  pays the mercenary the full escrow, which is also burned (an official
   mercenary's wage never re-enters the economy).
 - If the employer ends it early, or an official mercenary dies, payout is
-  settled by the escort ratio: the server checks once a minute whether the
-  mercenary is alive, on the same floor, and within 40m of the employer,
-  and pays that fraction of the escrow (also burned), refunding the rest to
-  the employer.
+  settled by the escort ratio: the server checks every 72 seconds whether
+  the mercenary is alive, on the same floor, and within 40m of the
+  employer — up to 50 checks over the full contract — and pays that
+  fraction (checks passed / total checks) of the escrow (also burned),
+  refunding the rest to the employer.
 - If the mercenary quits, they get nothing and the employer is refunded in
   full.
 - Limits: one mercenary per employer, one contract per mercenary, and you
-  can't hire your own account's other characters. A mercenary more than 10
+  can't hire your own account's other characters. A mercenary more than 15
   levels above the employer can't be hired, and hiring fails if the party
   is already full (5).
 

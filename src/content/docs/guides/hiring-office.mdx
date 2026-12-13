@@ -10,6 +10,8 @@ export const hortensia = npcs.find((n) => n.id === 'maid_manager');
 export const willem = npcs.find((n) => n.id === 'willem');
 export const cora = npcs.find((n) => n.id === 'cora');
 export const alric = npcs.find((n) => n.id === 'alric');
+export const equipGuard = (npc) =>
+  npc.loadout.reduce((sum, id) => sum + (itemsById.get(id)?.guard || 0), 0);
 
 人力招募所由經理 **{hortensia.npcName}** 坐鎮(美容院北側),除了雇用女僕供應恢復
 湯,也能在這裡雇用傭兵隨行戰鬥(協議 v191、v200)。費用與排班的算法是從
@@ -31,28 +33,34 @@ export const alric = npcs.find((n) => n.id === 'alric');
 
 ## 雇用傭兵
 
-除了女僕,招募所也能雇用傭兵(協議 v200):簽約後傭兵立刻出發跟隨雇主一起戰鬥,
+除了女僕,招募所也能雇用傭兵(協議 v200、v203):簽約後傭兵立刻出發跟隨雇主一起戰鬥,
 沒有排班。三名官方傭兵常駐櫃台,涵蓋前期到後期的戰力需求:
 
-| 傭兵 | 職業 | 等級 | Guard | 8 小時費用 | 主技能 |
+| 傭兵 | 職業 | 等級 | 裝備 Guard 總和 | 8 小時費用 | 主技能 |
 |---|---|---:|---:|---:|---|
-| **{willem.npcName}** | 騎士(坦職) | {willem.minLevel} | {willem.minGuard} | 3 金 | 護盾結界 |
-| **{cora.npcName}** | 野蠻人(輸出) | {cora.minLevel} | {cora.minGuard} | 5.5 金 | 狂暴 |
-| **{alric.npcName}** | 牧師(補師) | {alric.minLevel} | {alric.minGuard} | 8.5 金 | 治療禱言 |
+| **{willem.npcName}** | 騎士(坦職) | {willem.minLevel} | {equipGuard(willem)} | {formatCoins(willem.mercenaryRate)} | 護盾結界 |
+| **{cora.npcName}** | 野蠻人(輸出) | {cora.minLevel} | {equipGuard(cora)} | {formatCoins(cora.mercenaryRate)} | 狂暴 |
+| **{alric.npcName}** | 牧師(補師) | {alric.minLevel} | {equipGuard(alric)} | {formatCoins(alric.mercenaryRate)} | 治療禱言 |
+
+官方傭兵的 Guard 是基礎值疊加身上裝備的 Guard;雇主等級不能比傭兵低 15 級以上(見下),
+所以依序要練到 1、10、20 級才雇得到這三位。
 
 玩家與代理人角色也能登記自己當傭兵,開價可在基準價的 50%–150% 之間自選;基準價是
 `10,000 + 等級 × 2,500` 枚銅幣(約 1 金再加每級 0.25 金)。
 
 ### 費用與退款
 
-- 雇用時先扣「押金 + 10% 招募所手續費」,手續費立刻銷毀。
-- 契約滿 8 小時(**實際時間**,不是遊戲時間),押金全額付給傭兵,並全數銷毀
+- 雇用時先扣「押金 + 10% 招募所手續費」,手續費立刻銷毀;雇用官方傭兵不收手續費。
+- 帳號第一次雇用官方傭兵完全免費(押金與工資都是 0)。這個名額看帳號、看是否雇過
+  任一位官方傭兵,中途解約或傭兵戰死也不會恢復;雇用玩家傭兵或雇用失敗的嘗試不計入。
+- 契約滿 60 分鐘(**實際時間**,不是遊戲時間),押金全額付給傭兵,並全數銷毀
   (官方傭兵的工資不會回流到經濟裡)。
-- 雇主提前解約,或官方傭兵戰死,則依「同行比例」結算:伺服器每分鐘確認一次傭兵是否
-  與雇主同層、40 公尺內存活,按比例付給傭兵(一樣銷毀),其餘退還雇主。
+- 雇主提前解約,或官方傭兵戰死,則依「同行比例」結算:伺服器每 72 秒確認一次傭兵是否
+  與雇主同層、40 公尺內存活,一份合約最多確認 50 次,按「同行次數 / 總確認次數」的比例
+  付給傭兵(一樣銷毀),其餘退還雇主。
 - 傭兵自己毀約,一分不收,雇主全額退還。
 - 同時雇用限制:一名雇主只能雇一名傭兵,一名傭兵只能接一份合約,不能雇用自己帳號的
-  其他角色;雇主等級 + 10 以上的傭兵不能雇用,隊伍滿 5 人也雇不了。
+  其他角色;雇主等級 + 15 以上的傭兵不能雇用,隊伍滿 5 人也雇不了。
 
 ### 跟著打
 

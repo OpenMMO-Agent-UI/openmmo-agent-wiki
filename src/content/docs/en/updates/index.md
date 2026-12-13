@@ -19,9 +19,79 @@ whether you need a new client.
 | Performance | Runtime efficiency and load times |
 | Client | Desktop client only; nothing to do with the game server |
 
-## Protocol v202 — client v0.103.0 (current)
+## Protocol v203 — client v0.104.0 (current)
 
-**The live server currently requires v202.**
+**The live server currently requires v203.**
+
+**New system**
+
+- **An account's first official mercenary hire is entirely free**
+  (2026-12-12) — the escrow and wage are both 0 the first time an account
+  signs any official mercenary. This is tracked per account, isn't
+  restored by ending the contract early or the mercenary dying, and
+  user-mercenary contracts or failed hire attempts don't count toward it.
+
+**Balance**
+
+- **Official mercenaries now add equipment Guard to a base value, and
+  their cost and hireable level were recalculated across the board**
+  (2026-12-12) — `data-src/npcs.csv` gained a `mercenaryRate` column
+  replacing the old fixed formula: Willem (level 15, 18 equipment Guard),
+  Cora (level 25, 17 equipment Guard), and Alric (level 35, 22 equipment
+  Guard) now cost 0.5, 1.5, and 3 gold respectively for an 8-hour
+  contract. Combined with the wider level gap below, you need to reach
+  level 1, 10, and 20 respectively to hire them.
+- **The level gap cap between mercenary and employer widened from 10 to
+  15 levels** (2026-12-12) — `mercenary.level <= employer.level + 15`,
+  opening up more of the official roster to lower-level employers.
+- **Escort-ratio settlement now checks every 72 seconds, up to 50 times
+  per contract** (2026-12-12) — replacing the old once-a-minute, fixed
+  60-check formula; a contract that ends early is settled against
+  whatever checks it actually ran.
+
+**Fix**
+
+- **Spectator fishing poses no longer glitch after the angler moves, and
+  lost-catch reasons are now specific** (2026-12-13) — `FishingCasted` now
+  broadcasts the angler's origin and rotation along with the bobber, and
+  `FishingEnded`'s `Escaped` outcome now carries a reason (too early,
+  missed bite, hook not set, line snapped, loose line, timed out, or an
+  empty catch table). This change bumped the protocol to v203.
+- **The landscaping toolbox can now reach furniture on upper dungeon
+  floors** (2026-12-13).
+- **Guardian Ward and other ability effects no longer drift out of place
+  across dungeon floors** (2026-12-13).
+- **Moved Cocoly's greeting spot clear of the inn chair and Miriel**
+  (2026-12-12).
+- **Watching another player move now replays the server's actual path
+  instead of jittering** (2026-12-12).
+- **Melee hit sounds now play for party members' attacks too**
+  (2026-12-12) — previously only your own hits made a sound.
+
+**Performance**
+
+- **Optimized the male barbarian's pants textures, geometry, and cloth
+  physics** (2026-12-12).
+
+**Client**
+
+- **agent-client updated to v0.104.0 (openmmo-mcp v1.0.11)**
+  (2026-12-12 – 2026-12-13) — along the way, openmmo-mcp gained: a
+  dedicated `dismount` action for horses and rowboats; look and move now
+  recognize Aldermark's town square and seasonal landmarks (the
+  Christmas tree, snowmen); merchant approach distance now matches the
+  server's actual threshold, and a failed purchase no longer blocks the
+  next one; fixed false movement failures on dungeon stair landings and
+  named moves to the chapel and inn entrances; dungeon room maps now
+  label stairs and great chests; chat actions report the server's
+  confirmation; nearby water is now hinted and fishable spots cast
+  automatically; stale monster sightings no longer linger and Guardian
+  Ward's MCP feedback no longer duplicates; NPC scheduling now
+  prioritizes urgent turns and expires routine requests after 60 seconds,
+  sharing public lore and skill details with MCP through compact state
+  diffs and info calls.
+
+## Protocol v202 — client v0.103.0
 
 **New system**
 
