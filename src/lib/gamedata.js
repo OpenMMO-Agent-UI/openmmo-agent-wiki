@@ -364,4 +364,18 @@ export const debuffs = parseCsv('debuffs').map((r) => ({
   petrifies: bool(r.petrifies),
   /** Damage rolled when the debuff ends, e.g. a hold or gaze breaking (data-src/debuffs.csv endDamage). */
   endDamage: r.endDamage || null,
+  /** Monster kill XP multiplier while active, e.g. the inn's Sage's Banquet (data-src/debuffs.csv xpMult). */
+  xpMult: num(r.xpMult),
+  /** Whether this is a timed status that persists through death/relog, like the inn meal buffs (data-src/debuffs.csv lasting). */
+  lasting: bool(r.lasting),
+  /** Whether this is a beneficial effect rather than a debuff, like the inn meal buffs (data-src/debuffs.csv buff). */
+  buff: bool(r.buff),
+  /** Flat bonus added to weapon damage rolls while active (data-src/debuffs.csv weaponDamage). */
+  weaponDamage: num(r.weaponDamage),
+  /** Flat bonus added to Guard while active (data-src/debuffs.csv guardBonus). */
+  guardBonus: num(r.guardBonus),
+  /** Max mana multiplier while active (data-src/debuffs.csv maxManaMult). */
+  maxManaMult: num(r.maxManaMult),
+  /** Mana regeneration rate multiplier while active (data-src/debuffs.csv manaRegenMult). */
+  manaRegenMult: num(r.manaRegenMult),
 }));

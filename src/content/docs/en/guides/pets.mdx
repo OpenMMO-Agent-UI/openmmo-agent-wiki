@@ -1,0 +1,105 @@
+---
+title: Pets
+description: How to adopt a puppy, kitten, or crow at Pippa's shelter, feed them to build affinity, and the rules for satiety and loot pickup.
+---
+
+import { npcs, itemsById, formatCoins } from '../../../../lib/gamedata.js';
+import { itemName } from '../../../../lib/en.js';
+
+export const pippa = npcs.find((n) => n.id === 'pet_keeper');
+
+South of Aldermark's clothier, across the stone path and through the wooden
+gate on the east side of the fence (click once to swing both leaves open,
+click again to close), is **Pippa**'s animal shelter (protocol v209, v210).
+The shelter sits at (-1482.5, 1.0, 4810.5); Pippa needs to be online, on the
+same floor and within talking distance, or you need to be with her inside
+the shelter's fence.
+
+Pippa's cottage is in the yard's northwest corner. The puppy and kitten
+wander the yard; the crow takes off from its perch and circles once inside
+the fence. Clicking Pippa opens a regular trade window (selling
+{itemName('puppy_treat')}, {itemName('kitten_treat')}, and
+{itemName('crow_treat')}, each at a base price of
+{formatCoins(itemsById.get('puppy_treat').basePrice)}); the right-click
+"Shelter" menu entry or the `/pet` command manage adoption and boarding.
+
+## Adopting
+
+Buy the treat for the animal you want from Pippa's trade window, then drop
+it out of your bag in the shelter yard — the matching animal comes over.
+About 5 seconds later it eats the first treat, and if there's more than one
+in the stack it eats another roughly every 2 seconds, until the treats run
+out, you pick the rest back up, or affinity reaches 100.
+
+Each bite raises affinity by **10–40 points** (rolled twice from that range,
+keeping the lower value, so the average is about 20). A heart pops up over
+the animal's head every time affinity rises; at 100 points the hearts burst
+in a row and Pippa offers to let you adopt. Accept and name it to adopt for
+free. Declining keeps the affinity you've built — you can say "I'd like to
+adopt" near Pippa, or use `/pet`, to pick it back up later.
+
+Bonding progress is tracked **per animal kind** — the three animals have
+different backstories and personalities, but the same pickup ability.
+
+Each character can bring one pet along at a time. Names are 1–12
+characters, following the same character set and banned-word rules as a
+character name; it's fine to reuse another pet's name. The name floats
+above the pet's head. A pet takes no bag space or weight and can't be
+traded.
+
+Boarding it with Pippa stops it from following and fetching; you can bring
+it back or rename it later. Releasing it clears its name and all bonding
+progress. Anyone can meet and bond with the shelter's three animals, and
+one player adopting doesn't reduce anyone else's options.
+
+### Commands
+
+| Command | Action |
+|---|---|
+| `/pet` | Open the shelter interface |
+| "I'd like to adopt" | Tell Pippa you want to adopt |
+| `/pet adopt puppy Rex` | Adopt the puppy, naming it Rex |
+| `/pet rename Biscuit` | Rename your pet |
+| `/pet board` | Board it with Pippa |
+| `/pet collect` | Bring it back |
+| `/pet release Biscuit` | Confirm releasing it by its current name |
+
+Use `kitten` for the cat and `crow` for the bird.
+
+## Treats and satiety
+
+A freshly adopted pet starts at **120 satiety**. Every loot pile or coin
+stack it fetches costs 1 satiety; picking something up yourself, or a
+fetch attempt that fails, doesn't.
+
+Once satiety drops to **60 or below**, drop the matching treat out of your
+bag and wait for the pet to come eat it — one treat restores 60. At 0
+satiety it'll eat up to two treats from a stack and leave the rest on the
+ground. Feeding works outside the shelter too.
+
+At 0 satiety the pet stops fetching loot; feeding it resumes fetching. If
+it stays at 0 satiety while following you for a full **2 in-game days (6
+real hours)**, it leaves permanently and its bonding progress is wiped.
+Time doesn't advance while you're logged off or it's boarded, and feeding
+it resets the elapsed clock.
+
+## Loot pickup
+
+The puppy, kitten, and crow all work the same way: a loot pile can be
+fetched one second after it hits the ground. Every second, the pet checks
+for loot piles on the same floor within 4 m horizontal distance of its
+owner that have cleared that wait, and fetches the nearest eligible one.
+Walls don't affect the distance check, and a pet won't touch something a
+player dropped on purpose.
+
+Normal pickup priority, party sharing, carry weight limits, and coin payout
+rules all apply. The pet won't fetch while its owner is down, petrified, or
+disconnected mid-combat.
+
+## The crow
+
+In the shelter, the crow perches on a wooden post preening. Once adopted,
+it takes off and trails behind its owner on foot. While its owner is
+fighting, it alternates flapping and gliding as it circles them; if loot
+appears, it dives down to grab it and resumes circling. When its owner
+returns to idle, it lands on their left shoulder.

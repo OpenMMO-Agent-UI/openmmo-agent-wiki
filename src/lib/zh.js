@@ -305,6 +305,19 @@ export const itemNames = {
   watch_shovel: '借用雪鏟',
   blackvein_ore: '黑脈礦石',
   blackvein_crystal_shard: '黑脈水晶碎片',
+  innkeeper_top: '客棧老闆娘馬甲',
+  innkeeper_pants: '客棧老闆娘圍裙裙',
+  innkeeper_boots: '客棧老闆娘短靴',
+  sages_banquet: '賢者的盛宴',
+  hunters_roast: '獵人烤肉',
+  ironpot_stew: '鐵鍋燉肉',
+  swiftfoot_curry: '疾足咖哩',
+  firepepper_skewers: '辣椒串燒',
+  moonberry_tart: '月莓塔',
+  honey_herb_porridge: '蜂蜜藥草粥',
+  puppy_treat: '小狗零食',
+  kitten_treat: '小貓零食',
+  crow_treat: '烏鴉零食',
 };
 
 export const itemDescriptions = {
@@ -610,6 +623,19 @@ export const itemDescriptions = {
   watch_shovel: '借給奧德馬克守衛隊值日巡警使用的雪鏟,要和長槍一起放回架上歸還。',
   blackvein_ore: '一塊夾著紫色紋路的暗色礦石。商人按重量收購。',
   blackvein_crystal_shard: '一片冰冷的黑紫色碎片,核心隱隱透出藍光。收藏家會出高價收購。',
+  innkeeper_top: '青綠色緊身胸衣搭配皮革馬甲,別著雙月牙胸針。Brigid 的衣服。',
+  innkeeper_pants: '青綠色毛裙,腰帶掛著房間鑰匙,麻布圍裙上繡著一枝鼠尾草。Brigid 的衣服。',
+  innkeeper_boots: '棕色皮靴,鞋跟堅固耐走。Brigid 的衣服。',
+  sages_banquet: '向客棧女僕點餐。吃下後一小時內怪物擊殺經驗值 +5%。食用後付給 Brigid 0.5 金的餐費。',
+  hunters_roast: '向客棧女僕點餐。吃下後一小時內武器傷害 +1。食用後付給 Brigid 0.5 金的餐費。',
+  ironpot_stew: '向客棧女僕點餐。吃下後一小時內 Guard +1。食用後付給 Brigid 0.5 金的餐費。',
+  swiftfoot_curry: '向客棧女僕點餐。吃下後一小時內移動速度 +10%。食用後付給 Brigid 0.5 金的餐費。',
+  firepepper_skewers: '向客棧女僕點餐。吃下後一小時內攻擊速度 +10%。食用後付給 Brigid 0.5 金的餐費。',
+  moonberry_tart: '向客棧女僕點餐。吃下後一小時內最大魔力 +20%。食用後付給 Brigid 0.5 金的餐費。',
+  honey_herb_porridge: '向客棧女僕點餐。吃下後一小時內魔力自然回復速度 +50%。食用後付給 Brigid 0.5 金的餐費。',
+  puppy_treat: '丟在地上餵食同行的寵物,也能用來和保護所的小狗培養感情。',
+  kitten_treat: '丟在地上餵食同行的寵物,也能用來和保護所的小貓培養感情。',
+  crow_treat: '丟在地上餵食同行的寵物,也能用來和保護所的烏鴉培養感情。',
 };
 
 export const monsterNames = {
@@ -674,6 +700,13 @@ export const debuffNames = {
   stone_touch: '石化之觸',
   eye_stare: '被浮眼盯住',
   stone_gaze: '石化目光',
+  meal_insight: '賢者的洞察',
+  meal_hunt: '獵人烤肉',
+  meal_guard: '鐵鍋暖意',
+  meal_swift: '疾足辛香',
+  meal_fervor: '辣椒熱情',
+  meal_depth: '月莓寧靜',
+  meal_flow: '蜂蜜專注',
 };
 
 export const dungeonNames = {

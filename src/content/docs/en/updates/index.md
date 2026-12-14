@@ -19,9 +19,115 @@ whether you need a new client.
 | Performance | Runtime efficiency and load times |
 | Client | Desktop client only; nothing to do with the game server |
 
-## Protocol v203 — client v0.104.0 (current)
+## Protocol v210 — client v0.105.0 (current)
 
-**The live server currently requires v203.**
+**The live server currently requires v210.**
+
+**New system**
+
+- **The pet shelter switched to gradual affinity, and pets now have
+  satiety and terrain-aware movement** (2026-12-14) — drop the matching
+  treat outside the shelter and each bite raises affinity by 10–40 points
+  (rolled twice, keeping the lower, so the average is about 20); reaching
+  100 points triggers an adoption offer, and past feeding progress is
+  kept. A newly adopted pet starts at 120 satiety; it loses 1 every time
+  it fetches a loot pile or coin stack, and feeding it the matching treat
+  at 60 or below restores 60. At 0 satiety the pet just stops fetching,
+  but staying hungry while it keeps following you for a full 2 in-game
+  days (6 real hours) makes it leave permanently and wipes its bond
+  record — time doesn't advance while boarded or logged off. Ground pets
+  now align their movement to terrain slopes, and the shelter yard got a
+  working wooden gate. See [Pets](../../guides/pets/).
+- **The game-time widget now labels the dungeon name next to the floor**
+  (2026-12-10).
+
+**Fix**
+
+- **Monster corpses no longer keep stale state when they re-enter view**
+  (2026-12-13).
+
+**Performance**
+
+- **Improved character shadow culling and reduced pet shadow flicker**
+  (2026-12-14).
+
+**Client**
+
+- **agent-client updated to v0.105.0 (openmmo-mcp v1.0.12)**
+  (2026-12-10 – 2026-12-14) — MCP's position report now includes the
+  name and kind of a companion pet; the same release also fixed MiniMax
+  M4's thinking configuration validation.
+
+## Protocol v209 — client v0.105.0
+
+**New system**
+
+- **Companion pets: adopt a puppy, kitten, or crow at Pippa's shelter in
+  Aldermark** (2026-12-13) — each character can bring one along; it
+  auto-fetches loot within 4 m on the same floor (the usual pickup
+  rules apply: party priority, carry weight, and it won't fetch while
+  you're down, petrified, or disconnected mid-combat). Naming,
+  boarding, and recalling it all go through `/pet` or the trade window
+  Pippa opens. Anyone can adopt the shelter's animals, and one player
+  adopting doesn't reduce anyone else's options. See
+  [Pets](../../guides/pets/).
+
+## Protocol v208 — client v0.105.0
+
+**New items & assets**
+
+- **Six new inn specials, with orders and bills now identifying the
+  specific dish** (2026-12-13) — Ironpot Stew (+1 Guard), Swiftfoot
+  Curry (+10% move speed), Firepepper Skewers (+10% attack speed),
+  Moonberry Tart (+20% max mana), and Honey Herb Porridge (+50% mana
+  regen) join the earlier Sage's Banquet and Hunter's Roast, bringing
+  the inn's special menu to seven buffs. See
+  [Inn & maids](../../guides/inn/).
+
+## Protocol v207 — client v0.105.0
+
+**New items & assets**
+
+- **The innkeeper Brigid got a dedicated face, portrait, and meal
+  announcements** (2026-12-13) — that face is reserved for Brigid and
+  can't be picked at character creation or the salon. Eating an inn
+  special now posts a localized system message to the diner and nearby
+  players (who ate, and what), while an invisible diner's meal stays
+  private.
+
+## Protocol v206 — client v0.105.0
+
+**New system**
+
+- **Preview the inn bill before paying** (2026-12-13) — clicking Brigid
+  now shows the outstanding charge and the balance left after paying,
+  before you commit to the payment button.
+
+## Protocol v205 — client v0.105.0
+
+**New system**
+
+- **Order inn specials straight from the maid's trade window, no speech
+  required** (2026-12-13) — an order placed in the trade window joins
+  that maid's service queue the same way a spoken order does. A seat
+  with a pending order or an uneaten special won't take a duplicate
+  order, and orders expire after 90 seconds.
+
+## Protocol v204 — client v0.105.0
+
+**New system**
+
+- **The inn's first special, Sage's Banquet, arrives alongside a new
+  NPC — innkeeper Brigid, who settles the bill** (2026-12-13) — eating
+  Sage's Banquet grants +5% monster-kill XP for an hour, and logs a 0.5
+  gold charge. Leaving your seat or approaching within 2.5 m of Brigid
+  prompts her to tell you what you owe; the charge is only deducted
+  when you confirm payment, and an unpaid balance carries over. Service
+  of free inn food and drinks pauses until it's settled. Brigid sleeps
+  in the kitchen's back room from 23:00 to 05:00 game time and can't
+  settle bills then. See [Inn & maids](../../guides/inn/).
+
+## Protocol v203 — client v0.104.0
 
 **New system**
 

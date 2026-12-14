@@ -305,6 +305,19 @@ export const itemNames = {
   watch_shovel: '대여 눈삽',
   blackvein_ore: '검은 광맥 광석',
   blackvein_crystal_shard: '검은 광맥 수정 조각',
+  innkeeper_top: '여관 주인 보디스',
+  innkeeper_pants: '여관 주인 에이프런 스커트',
+  innkeeper_boots: '여관 주인 부츠',
+  sages_banquet: '현자의 정식',
+  hunters_roast: '사냥꾼의 구이',
+  ironpot_stew: '무쇠솥 스튜',
+  swiftfoot_curry: '날랜발 카레',
+  firepepper_skewers: '불고추 꼬치',
+  moonberry_tart: '달딸기 타르트',
+  honey_herb_porridge: '꿀 약초죽',
+  puppy_treat: '강아지 사료',
+  kitten_treat: '고양이 사료',
+  crow_treat: '까마귀 사료',
 };
 
 export const itemDescriptions = {
@@ -610,6 +623,19 @@ export const itemDescriptions = {
   watch_shovel: '올더마크 경비대의 당직 신병에게 빌려주는 눈삽이다. 창과 함께 선반에 돌려놓는다.',
   blackvein_ore: '보랏빛 줄기가 섞인 어두운 광석 덩어리다. 상인은 무게로 값을 쳐서 사들인다.',
   blackvein_crystal_shard: '차가운 흑자색 조각으로, 중심에서 희미한 푸른빛이 새어 나온다. 수집가들이 비싸게 사들인다.',
+  innkeeper_top: '청록색 보디스에 가죽 코르셋과 쌍초승달 핀을 단 브리지드의 옷이다.',
+  innkeeper_pants: '벨트에 방 열쇠를 달고 린넨 에이프런에 세이지 가지를 수놓은 청록색 모직 스커트다. 브리지드의 옷이다.',
+  innkeeper_boots: '튼튼한 굽의 갈색 가죽 부츠다. 브리지드의 옷이다.',
+  sages_banquet: '메이드에게 주문한다. 먹으면 한 시간 동안 몬스터 처치 경험치가 5% 증가한다. 먹은 뒤 브리지드에게 식사비 0.5골드를 낸다.',
+  hunters_roast: '메이드에게 주문한다. 먹으면 한 시간 동안 무기 피해 굴림에 1을 더한다. 먹은 뒤 브리지드에게 식사비 0.5골드를 낸다.',
+  ironpot_stew: '메이드에게 주문한다. 먹으면 한 시간 동안 가드가 1 늘어난다. 먹은 뒤 브리지드에게 식사비 0.5골드를 낸다.',
+  swiftfoot_curry: '메이드에게 주문한다. 먹으면 한 시간 동안 이동 속도가 10% 빨라진다. 먹은 뒤 브리지드에게 식사비 0.5골드를 낸다.',
+  firepepper_skewers: '메이드에게 주문한다. 먹으면 한 시간 동안 공격 속도가 10% 빨라진다. 먹은 뒤 브리지드에게 식사비 0.5골드를 낸다.',
+  moonberry_tart: '메이드에게 주문한다. 먹으면 한 시간 동안 최대 마나가 20% 늘어난다. 먹은 뒤 브리지드에게 식사비 0.5골드를 낸다.',
+  honey_herb_porridge: '메이드에게 주문한다. 먹으면 한 시간 동안 마나 자연 회복량이 50% 늘어난다. 먹은 뒤 브리지드에게 식사비 0.5골드를 낸다.',
+  puppy_treat: '가방 밖으로 꺼내 놓으면 동행하는 펫이나 보호소의 강아지가 와서 먹는다.',
+  kitten_treat: '가방 밖으로 꺼내 놓으면 동행하는 펫이나 보호소의 고양이가 와서 먹는다.',
+  crow_treat: '가방 밖으로 꺼내 놓으면 동행하는 펫이나 보호소의 까마귀가 와서 먹는다.',
 };
 
 export const monsterNames = {
@@ -674,6 +700,13 @@ export const debuffNames = {
   stone_touch: '석화의 손길',
   eye_stare: '눈에 붙들림',
   stone_gaze: '석화의 시선',
+  meal_insight: '현자의 통찰',
+  meal_hunt: '사냥꾼의 구이',
+  meal_guard: '무쇠솥의 온기',
+  meal_swift: '날랜발 향신료',
+  meal_fervor: '불고추의 열기',
+  meal_depth: '달딸기의 평온',
+  meal_flow: '꿀의 집중',
 };
 
 export const dungeonNames = {

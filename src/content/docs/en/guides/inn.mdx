@@ -132,3 +132,48 @@ Waking on your own estate's aid cot works the same way — see the
 [Hiring Office](../hiring-office/) guide for hiring a maid whose
 {itemName('maid_soup')} caps recovery a bit higher (65% vs. 60% for the
 inn).
+
+## Inn specials and Brigid's bill (protocol v204–v208)
+
+The innkeeper **Brigid** (her own dedicated face since protocol v207) runs
+the inn and settles the bill for its specials. Specials are only served at
+the inn's ground-floor tables:
+
+1. Order from Miriel or Cocoly by speaking while seated, or order directly
+   from the maid's trade window instead (protocol v205). A seat with a
+   pending order or an uneaten special won't take a duplicate order, and
+   orders expire after 90 seconds.
+2. The maid runs her usual kitchen errand and brings the dish to your
+   table; click the plate to eat it. The effect applies immediately and
+   logs a **0.5 gold** charge — an uneaten dish is never billed. Eating
+   posts a system message naming who ate what, visible to you and nearby
+   players (protocol v207); an invisible diner's meal stays private.
+3. After you get up, walking to the inn entrance or within 2.5 m of Brigid
+   prompts her to tell you what you owe. Clicking Brigid first previews
+   the outstanding charge and the balance left after paying (protocol
+   v206); the gold is only deducted once you press the payment button. An
+   insufficient balance leaves an unpaid remainder.
+4. Leave without settling and Brigid will ask again next time you see her
+   — until it's paid, even free inn food and drinks stop being served.
+   Brigid sleeps in the kitchen's back room from **23:00 to 05:00** game
+   time and can't take payment then.
+
+There are seven specials now, each lasting **one hour** and mutually
+exclusive — only the most recently eaten one is active, and eating another
+asks whether to replace it. The effect survives death or leaving the inn;
+remaining seconds are saved on logout and keep counting down after you
+reconnect. Official NPCs are unaffected by meal buffs.
+
+| Special | Effect |
+|---|---|
+| {itemName('sages_banquet')} | +5% monster-kill XP (protocol v204) |
+| {itemName('hunters_roast')} | +1 weapon damage |
+| {itemName('ironpot_stew')} | +1 Guard (protocol v208) |
+| {itemName('swiftfoot_curry')} | +10% move speed (protocol v208) |
+| {itemName('firepepper_skewers')} | +10% attack speed (protocol v208) |
+| {itemName('moonberry_tart')} | +20% max mana (protocol v208) |
+| {itemName('honey_herb_porridge')} | +50% mana regen (protocol v208) |
+
+Eating the same special again resets its remaining time back to a full
+hour. Like regular inn meals, specials also fill satiation (the cap raises
+to 300), so eating one never goes to waste.
