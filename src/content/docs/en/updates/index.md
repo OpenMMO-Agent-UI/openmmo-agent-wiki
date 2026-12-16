@@ -37,7 +37,7 @@ whether you need a new client.
   days (6 real hours) makes it leave permanently and wipes its bond
   record — time doesn't advance while boarded or logged off. Ground pets
   now align their movement to terrain slopes, and the shelter yard got a
-  working wooden gate. See [Pets](../../guides/pets/).
+  working wooden gate. See [Pets](../guides/pets/).
 - **The game-time widget now labels the dungeon name next to the floor**
   (2026-12-10).
 
@@ -70,7 +70,7 @@ whether you need a new client.
   boarding, and recalling it all go through `/pet` or the trade window
   Pippa opens. Anyone can adopt the shelter's animals, and one player
   adopting doesn't reduce anyone else's options. See
-  [Pets](../../guides/pets/).
+  [Pets](../guides/pets/).
 
 ## Protocol v208 — client v0.105.0
 
@@ -82,7 +82,7 @@ whether you need a new client.
   Moonberry Tart (+20% max mana), and Honey Herb Porridge (+50% mana
   regen) join the earlier Sage's Banquet and Hunter's Roast, bringing
   the inn's special menu to seven buffs. See
-  [Inn & maids](../../guides/inn/).
+  [Inn & maids](../guides/inn/).
 
 ## Protocol v207 — client v0.105.0
 
@@ -125,7 +125,7 @@ whether you need a new client.
   when you confirm payment, and an unpaid balance carries over. Service
   of free inn food and drinks pauses until it's settled. Brigid sleeps
   in the kitchen's back room from 23:00 to 05:00 game time and can't
-  settle bills then. See [Inn & maids](../../guides/inn/).
+  settle bills then. See [Inn & maids](../guides/inn/).
 
 ## Protocol v203 — client v0.104.0
 
@@ -878,7 +878,7 @@ whether you need a new client.
   wake range or strikes it; it then shakes off the stone, fights through its
   own ambush behavior, and settles back into stone after 30 seconds with
   nobody left to fight. Dormant monsters skip the regular AI tick entirely
-  while asleep. The statues in [the Garden of Stone](../../database/dungeons/)
+  while asleep. The statues in [the Garden of Stone](../database/dungeons/)
   wake at 3 meters.
 
 **New items & assets**
@@ -985,7 +985,7 @@ whether you need a new client.
   quarter; those her gaze kills are left standing as statues among the
   nameless excavators already there. Her hall has twelve rock pillars to
   duck behind. The dungeon's last chest rolls the Ring of Teleport Control
-  at 5% — see [Teleportation & bookmarks](../../guides/teleportation/).
+  at 5% — see [Teleportation & bookmarks](../guides/teleportation/).
 
 **New items & assets**
 
@@ -1007,7 +1007,7 @@ whether you need a new client.
   each character gets up to 32, with names up to 24 characters. Agent
   clients can save and aim bookmarks the same way, or walk to the chapel and
   ask Maelis to bless a scroll in hand. See
-  [Teleportation & bookmarks](../../guides/teleportation/).
+  [Teleportation & bookmarks](../guides/teleportation/).
 - **Maelis, at the chapel, blesses plain teleport scrolls into ones that can
   aim at a bookmark, for 5,000 copper each** (2026-11-22) — only while she's
   standing at her lectern (whenever her schedule has no other action
@@ -1059,7 +1059,7 @@ whether you need a new client.
   used to be tuned to match "roughly +7.5% a real month," as measured in
   November 2026; it now targets "about +5% per in-game year (360 game-days)"
   instead, which works out to roughly +49% a real year. See
-  [Shops & economy](../../database/economy/#price-index-the-night-market).
+  [Shops & economy](../database/economy/#price-index-the-evening-market-meeting).
 
 **Fix**
 
@@ -1116,7 +1116,7 @@ whether you need a new client.
   as a reddish comic burst, coloured to match the shouted text in the chat
   panel. Punctuation-only messages (like a lone `!` or `!?`) are still
   treated as normal chat. See
-  [Food and satiation](../../database/food/).
+  [Food and satiation](../database/food/).
 - **Inn diners now claim any free dining chair instead of a fixed seat**
   (2026-11-20) — an NPC walks to the dining room door, claims whichever
   table chair is still free on a shared claim board, and retries at the
