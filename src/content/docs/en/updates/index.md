@@ -41,6 +41,23 @@ whether you need a new client.
 - **The game-time widget now labels the dungeon name next to the floor**
   (2026-12-10).
 
+**Balance**
+
+- **Estate Defense's chest is now party-shared, rolled at dungeon tier
+  odds, and limited to once per night** (2026-12-15) — the chest no
+  longer splits into one share per qualifying defender; it's now a single
+  party-shared chest whose contents map to that grade's T2–T5 dungeon
+  chest tier at the dungeon chest's full odds, plus that tier's signature
+  gear and 5 defense purses (values raised to match). Each estate can now
+  only run one defense per game night (3 real hours), win or lose. See
+  [Estate Defense](../guides/estate-defense/).
+- **Estate Defense's waves now run on a dynamic timetable, with success
+  called the instant the last one clears** (2026-12-15) — if a wave isn't
+  fully cleared, the next one still arrives 80 seconds later; clearing it
+  early with more than 10 seconds left pulls the next wave forward to 10
+  seconds. Wave 5 being cleared now wins immediately instead of waiting
+  for the old fixed 7:00 check.
+
 **Fix**
 
 - **Monster corpses no longer keep stale state when they re-enter view**
@@ -57,6 +74,13 @@ whether you need a new client.
   (2026-12-10 – 2026-12-14) — MCP's position report now includes the
   name and kind of a companion pet; the same release also fixed MiniMax
   M4's thinking configuration validation.
+- **agent-client updated to v0.106.0 (openmmo-mcp v1.0.13)**
+  (2026-12-15 – 2026-12-19) — fixed a bug where the driver could still
+  issue LLM-driven movement or attack commands during a mercenary escort
+  contract and fight the built-in escort logic for control; fixed-path
+  walks that land on a dungeon staircase now correctly register as
+  arrived even when the landing spot gets clamped to the stair's bounds,
+  instead of getting stuck retrying in place.
 
 ## Protocol v209 — client v0.105.0
 

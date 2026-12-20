@@ -49,6 +49,10 @@ them tells you why and leaves the horn unused:
   where the nearest obstruction is.
 - That estate can't already have a defense running — only one at a time
   per estate.
+- That estate can't have already run a defense **this game night** (one
+  game day = 3 real hours) — a win or a loss both use up that night's
+  attempt, so you have to wait for the next night (since 2026-12-15; an
+  admin's `/warhorn` practice run is exempt).
 - At least three of the four compass directions around the clear circle
   need a valid monster spawn point.
 - You can't be in combat, dead, or have a pending trade.
@@ -58,19 +62,24 @@ them tells you why and leaves the horn unused:
 ## The five waves
 
 Blowing the horn consumes it and plants a **defense banner** 1m in front of
-you (showing your family's emblem on a family estate), then runs a fixed
-timetable:
+you (showing your family's emblem on a family estate), then runs five
+waves:
 
 | Time | Event |
 |---|---|
 | 0:00 | Horn blown, banner planted, alarm sent to the family and the summoner's party |
 | 0:30 | Wave 1 (one direction) |
-| 1:50 | Wave 2 (one direction, rotating clockwise) |
-| 3:10 | Wave 3 |
-| 4:30 | Wave 4 |
-| 5:50 | Wave 5 — all four directions at once, with the leader mixed in |
-| 7:00 | Earliest possible success check |
+| 80s after the previous wave (10s if cleared early) | Waves 2–4 (rotating clockwise) |
+| 80s after the previous wave (10s if cleared early) | Wave 5 — all four directions at once, with the leader mixed in |
+| The instant wave 5 is cleared | Success |
 | 10:00 | Any monster still standing at this point means the defense failed |
+
+If a wave isn't fully cleared, the next one always arrives 80 seconds
+later. Clear it early with more than 10 seconds left before the next wave
+and that wave is pulled forward to start 10 seconds after the clear
+(waves already under 10 seconds away aren't delayed). The moment wave 5 is
+cleared, success is called immediately — there's no fixed earliest time to
+wait out (since 2026-12-15).
 
 Each wave stands in a pillar of light and low fog for two seconds before
 marching toward the banner, giving you time to read which direction it's
@@ -93,8 +102,7 @@ used and kills already earned pay out, but there's no success reward:
 
 **Kill rewards are identical to any ordinary monster** — XP split by damage
 share, loot from the usual drop tables — except wave monsters never drop a
-war horn themselves. Clearing all five waves, with the check happening no
-earlier than 7:00, counts as a win:
+war horn themselves. Clearing all five waves counts as an immediate win:
 
 - **Eligibility**: the summoner, family members on a family estate, and
   the summoner's party. Anyone passing by can still fight and still earns
@@ -102,12 +110,27 @@ earlier than 7:00, counts as a win:
 - **Threshold**: alive within 30m of the banner at the moment of success,
   having dealt damage totaling at least **twice that grade's average wave
   monster HP**.
-- **The chest**: rises where the banner stood, split into one share per
-  qualifying participant. Each share runs roughly 3 healing potions, one
-  grade-matched Defender's Purse, one return-type scroll, a chance at a
-  weapon or armor enchant scroll (10% each), a Phoenix Talisman (5%), and
-  a smaller chance at grade-appropriate gear. It opens on its own after 5
-  minutes if nobody opens it.
+- **The chest** (reworked 2026-12-15): a single **party-shared** chest
+  rises where the banner stood — one chest regardless of how many people
+  crossed the threshold — and pops open on its own about 1.2 seconds
+  later, spilling its contents onto the ground. Contents map directly to
+  that grade's dungeon chest tier, rolled at the dungeon chest's full
+  odds (no discount), plus the tier's signature gear and 5 defense
+  purses:
+
+  | Grade | Dungeon tier | Guaranteed | Extra chance / dungeon tier pool |
+  |---|:---:|---|---|
+  | Lesser | T2 | 5× {itemName('healing_potion')}, 5× {itemName('defense_purse_1')}, 2× return-type scroll, 1× {itemName('leather_armor')}, 1× {itemName('iron_sword')} | weapon/armor enchant scroll 30% each, {itemName('phoenix_talisman')} 10%, T2 dungeon chest pool 100% |
+  | — | T3 | 5× {itemName('greater_healing_potion')}, 5× {itemName('defense_purse_2')}, 2× return-type scroll, 1× {itemName('chain_mail')}, 1× {itemName('steel_longsword')} | weapon/armor enchant scroll 50% each, {itemName('phoenix_talisman')} 20%, T3 dungeon chest pool 100% |
+  | Greater | T4 | 8× {itemName('greater_healing_potion')}, 5× {itemName('defense_purse_3')}, 3× return-type scroll, 1× weapon enchant scroll, 1× armor enchant scroll, 1× {itemName('breastplate')}, 1× one of {itemName('great_sword')}/{itemName('cutthroat_dirk')}/{itemName('crypt_warbow')} | {itemName('phoenix_talisman')} 40%, T4 dungeon chest pool 100% |
+  | Supreme | T5 | 8× {itemName('supreme_healing_potion')}, 5× {itemName('defense_purse_4')}, 3× return-type scroll, 2× weapon enchant scroll, 2× armor enchant scroll, 1× {itemName('phoenix_talisman')}, 1× one of {itemName('rune_blade')}/{itemName('shadowfang')}/{itemName('shadow_bow')}/{itemName('foreman_pickaxe')} | {itemName('earth_amulet')} 20%, {itemName('ring_of_teleport_control')} 10%, T5 dungeon chest pool 100% |
+
+  The defense purses drop as 5 separate pouches so the party can split
+  them up; each pouch averages roughly 20s (Lesser), 35s, 45s, or 65s
+  (Supreme) once opened. A 30-second loot-priority window goes to the
+  summoner (if they qualified) or the top-damage defender, shared with
+  their party; anything left on the ground despawns under the usual item
+  rules.
 - **A trophy**: the summoner additionally gets a wall trophy to hang on
   the estate — **{itemName('trophy_orc_axes')}**,
   **{itemName('trophy_cyclops_skull')}**, **{itemName('trophy_statue_face')}**,
