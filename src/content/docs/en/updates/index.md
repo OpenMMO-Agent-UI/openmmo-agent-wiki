@@ -67,6 +67,12 @@ whether you need a new client.
 
 - **Improved character shadow culling and reduced pet shadow flicker**
   (2026-12-14).
+- **Optimized the goal-movement path cache so unrelated map edits
+  elsewhere no longer invalidate an already-computed route**
+  (2026-12-20) — the server now compares a terrain fingerprint of the
+  area the path actually reads; it keeps the route while that's
+  unchanged, and re-searches up to twice server-side before telling
+  the client the map changed.
 
 **Client**
 
@@ -81,6 +87,15 @@ whether you need a new client.
   walks that land on a dungeon staircase now correctly register as
   arrived even when the landing spot gets clamped to the stair's bounds,
   instead of getting stuck retrying in place.
+- **agent-client updated to v0.107.0 (openmmo-mcp v1.0.14)**
+  (2026-12-19 – 2026-12-20) — MCP can now trigger `/pet` through say
+  (e.g. asking to release a pet); a chest-open attempt that finds no
+  chest now points at the floor's great chest when it's just outside
+  the room; sitting at an inn chair now lists the specials menu with
+  each one's effect; an inn special ordered through chat now correctly
+  counts as action progress instead of being misread as no result;
+  in watch mode, panel hotkeys (M, I, C, F, G, H, P) and Escape now
+  toggle panels too, though sending remains blocked.
 
 ## Protocol v209 — client v0.105.0
 
