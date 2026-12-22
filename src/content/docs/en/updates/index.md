@@ -19,9 +19,27 @@ whether you need a new client.
 | Performance | Runtime efficiency and load times |
 | Client | Desktop client only; nothing to do with the game server |
 
-## Protocol v210 — client v0.105.0 (current)
+## Protocol v211 — client v0.108.0 (current)
 
-**The live server currently requires v210.**
+**The live server currently requires v211.**
+
+**Fix**
+
+- **Attacking a monster head-on no longer overshoots past it, and the
+  stance and turn when you arrive at attack range are steadier**
+  (2026-12-21) — chasing a monster to melee range used to let momentum
+  carry you past it; the server now checks whether you've entered attack
+  range and stops you right there instead of overshooting.
+- **The first swing after stopping a chase no longer goes missing**
+  (2026-12-21).
+- **Fixed a rotation twitch when a monster arrives at its chase
+  target, and its sliding animation now plays on the correct slot**
+  (2026-12-21).
+- **Blackvein Mine's corridor rail corners now connect with curves, so
+  ore carts roll through them smoothly instead of jerking**
+  (2026-12-20–2026-12-21).
+
+## Protocol v210 — client v0.105.0
 
 **New system**
 
