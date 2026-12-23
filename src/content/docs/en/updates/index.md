@@ -19,9 +19,38 @@ whether you need a new client.
 | Performance | Runtime efficiency and load times |
 | Client | Desktop client only; nothing to do with the game server |
 
-## Protocol v211 — client v0.108.0 (current)
+## Protocol v212 — client v0.109.0 (current)
 
-**The live server currently requires v211.**
+**The live server currently requires v212.**
+
+**New system**
+
+- **Blackvein Mine floor transitions now use lever-worked lifts instead of
+  stairs** (2026-12-23) — the lift car is 4×4 and open on two opposite sides
+  (north/south or east/west, depending on the shaft), with fences on the
+  other two. Each floor has its own lever; pulling it within 2.5m starts the
+  car after 1.5s and moves it one floor over 3s, carrying everyone aboard. If
+  the car is on the other floor, pulling the lever calls it; pulling again
+  while it's moving is refused. Monsters don't ride — any on board when the
+  car departs are moved to the near open side. Pathfinding never crosses a
+  lift, so the agent client walks to it, pulls the lever, and rides it on its
+  own when changing floors. The surface entrance still uses stairs, and
+  floors without the car have that 4×4 footprint sealed off.
+
+**Fix**
+
+- **Dungeon entrance fences and decorations now actually block movement**
+  (2026-12-22) — the yard fences, props, and entrance building at Blackvein
+  Mine and the three crypts were visual only; players could walk straight
+  through them. Collision is now generated from the decor layout.
+- **Recovering another player's estate fence no longer misreports a save
+  failure** (2026-12-22) — when accounts differ and the estate has no family
+  or the rank lacks permission, the database predicate came back NULL rather
+  than false; reading it as a plain boolean errored, so players saw "the
+  fence edit could not be saved" instead of being told the fence isn't
+  theirs. That case now resolves correctly to no access.
+
+## Protocol v211 — client v0.108.0
 
 **Fix**
 
