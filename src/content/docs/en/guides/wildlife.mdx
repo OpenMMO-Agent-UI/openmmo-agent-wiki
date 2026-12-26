@@ -1,0 +1,80 @@
+---
+title: Field wildlife
+description: Rabbits, foxes, wolves, bears, and crocodiles spawn dynamically by terrain in the open field, belonging to no dungeon; their habitats and how they react when you run into them.
+---
+
+import FilterTable from '../../../../components/FilterTable.astro';
+import { monsters, averageRoll } from '../../../../lib/gamedata.js';
+import { monsterName, behaviorNames } from '../../../../lib/en.js';
+
+export const wildlifeIds = ['rabbit', 'fox', 'wolf', 'bear', 'crocodile'];
+export const wildlife = wildlifeIds.map((id) => monsters.find((m) => m.id === id));
+
+Since 2026-12-23, the open field spawns five wild animals by terrain —
+**rabbits, foxes, wolves, bears, and crocodiles** — generated server-side and
+belonging to no dungeon's fixed spawn table. They only exist while a player is
+nearby, and despawn once everyone in range leaves, so they don't pile up on
+the map.
+
+<FilterTable
+  placeholder="Search animals…"
+  columns={[
+    { key: 'name', label: 'Name' },
+    { key: 'level', label: 'Level', align: 'right' },
+    { key: 'hp', label: 'HP', align: 'right' },
+    { key: 'guard', label: 'Guard', align: 'right' },
+    { key: 'avg', label: 'Avg damage', align: 'right' },
+    { key: 'chase', label: 'Chase range', align: 'right' },
+    { key: 'behavior', label: 'Behaviour', align: 'center' },
+  ]}
+  rows={wildlife.map((m) => ({
+    name: m.name,
+    level: m.level,
+    hp: m.healthEffective,
+    guard: m.guard,
+    avg: averageRoll(m.damageRollEffective)?.toFixed(1) ?? '—',
+    chase: `${m.chaseRange} m`,
+    behavior: behaviorNames[m.behavior] ?? m.behavior,
+  }))}
+/>
+
+None of them drop a weapon or extra loot — fighting one is purely for XP, or
+just to clear the area. Full stats are in the [Monster database](../../database/monsters/).
+
+## How habitats are decided
+
+The server rolls candidates on a 16m grid and picks an animal from the local
+terrain at each one:
+
+- **Open grassland** (no nearby trees, low elevation): 60% rabbit, 30% fox,
+  10% wolf. If a rabbit would be picked on tall grass, it's swapped for a fox
+  instead — so you won't actually see rabbits in tall-grass patches.
+- **Forest edges or highlands** (a tree within 9m, or elevation above 90m):
+  15% bear, 35% wolf, 30% fox, 20% rabbit.
+- **Warm lowland riverbanks and coastlines** (elevation at or below 75m, with
+  water nearby): crocodiles take priority 80% of the time; the rest falls
+  back to the normal terrain rule.
+
+A spawn point also has to pass terrain checks: the slope can't be too steep,
+it can't be stuck inside a building or fence, it has to be 100m+ from any
+settlement, only one animal can occupy a given grid cell at a time, and the
+number of nearby monsters is capped.
+
+## What happens when you run into one
+
+The five animals split across three behaviours (see the "Behaviour" note on
+the [Monster database](../../database/monsters/) for details):
+
+- **Rabbit (flees on sight)** — runs the moment you get close, and never
+  fights back.
+- **Fox (fights back only)** — won't charge you, but fights back once you
+  strike first.
+- **Bear (attacks on sight)** — charges the moment you're in its sight.
+- **Wolf, crocodile (hunts within sight range)** — goes further than the
+  bear and actively chases even distant targets (actual chase range varies
+  by animal — see the table above).
+
+Fox, bear, wolf, and crocodile all engage the moment you're within **5m** of
+them — the same rule as ordinary dungeon monsters, where "fights back only"
+isn't a safe distance to walk past at melee range. The rabbit is the one
+exception: it only ever runs, and never turns around to fight you.

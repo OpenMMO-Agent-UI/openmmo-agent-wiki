@@ -108,7 +108,7 @@ export const rica = merchants.find((m) => m.id === 'rica');
     dmg: m.damageRollEffective,
     xp: monsterXp(m.level, m.guard),
     drop: m.weapon ? `${itemName(m.weapon)} ${Math.round(m.weaponDropChance * 100)}%` : '—',
-    aggro: m.behavior === 'timid' ? '아니오' : '예',
+    aggro: m.behavior === 'timid' || m.behavior === 'prey' || m.behavior === 'passive' ? '아니오' : '예',
   }))}
 />
 

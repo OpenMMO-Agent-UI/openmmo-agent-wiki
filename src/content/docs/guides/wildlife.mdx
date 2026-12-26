@@ -1,0 +1,69 @@
+---
+title: 野外動物
+description: 兔子、狐狸、狼、熊、鱷魚依地形動態出現在地表,不屬於任何地城;介紹牠們的棲地與遇到時的反應。
+---
+
+import FilterTable from '../../../components/FilterTable.astro';
+import { monsters, averageRoll } from '../../../lib/gamedata.js';
+import { monsterName, behaviorNames } from '../../../lib/zh.js';
+
+export const wildlifeIds = ['rabbit', 'fox', 'wolf', 'bear', 'crocodile'];
+export const wildlife = wildlifeIds.map((id) => monsters.find((m) => m.id === id));
+
+2026-12-23 起,地表會依地形動態生成**兔子、狐狸、狼、熊、鱷魚**五種野生動物
+——伺服器判斷,不屬於任何地城的固定刷新表。牠們只在附近有玩家時存在,
+範圍內的玩家全部離開後就會自動消失,所以不會一路累積在地圖上。
+
+<FilterTable
+  placeholder="搜尋動物…"
+  columns={[
+    { key: 'name', label: '名稱' },
+    { key: 'level', label: '等級', align: 'right' },
+    { key: 'hp', label: '生命', align: 'right' },
+    { key: 'guard', label: 'Guard', align: 'right' },
+    { key: 'avg', label: '平均傷害', align: 'right' },
+    { key: 'chase', label: '追擊距離', align: 'right' },
+    { key: 'behavior', label: '行為', align: 'center' },
+  ]}
+  rows={wildlife.map((m) => ({
+    name: monsterName(m.id),
+    level: m.level,
+    hp: m.healthEffective,
+    guard: m.guard,
+    avg: averageRoll(m.damageRollEffective)?.toFixed(1) ?? '—',
+    chase: `${m.chaseRange} m`,
+    behavior: behaviorNames[m.behavior] ?? m.behavior,
+  }))}
+/>
+
+牠們沒有武器掉落,也沒有額外的戰利品——打牠們單純是為了經驗值,或是純粹清場。
+完整數值對照見[怪物圖鑑](../../database/monsters/)。
+
+## 棲地怎麼決定
+
+伺服器用 16 公尺一格的座標亂數決定候選點,每個候選點再依當地地形選動物:
+
+- **平地草原**(不靠近樹、海拔不高):兔子 60%、狐狸 30%、狼 10%。長草區域
+  如果抽到兔子,會直接換成狐狸——所以長草地帶實際上看不到兔子。
+- **森林邊緣或高地**(9 公尺內有樹,或海拔超過 90 公尺):熊 15%、狼 35%、
+  狐狸 30%、兔子 20%。
+- **溫暖低地的河岸與海岸**(海拔不超過 75 公尺、附近有水):鱷魚優先出現,
+  機率 80%,其餘才照一般地形規則決定。
+
+出現點還得通過地形檢查:坡度不能太陡、不能卡在建築或柵欄裡、離聚落(村鎮)
+100 公尺以上,同一座標格同時只會存在一隻,附近怪物數量也有上限。
+
+## 遇到會怎樣
+
+五種動物分屬三種行為(細節見[怪物圖鑑](../../database/monsters/)的「行為」
+說明):
+
+- **兔子(遇敵逃跑)**——你靠近就會跑開,不會反擊。
+- **狐狸(受攻擊才反擊)**——不會主動撲上來,但你先動手牠會還手。
+- **熊(主動攻擊)**——進入視野就會撲上來。
+- **狼、鱷魚(視野內主動索敵)**——比熊更進一步,連比較遠的目標都會主動追擊
+  (實際追擊距離依動物不同,見上表)。
+
+狐狸、熊、狼、鱷魚這四種只要你站到牠 **5 公尺**內都會直接交戰——這點跟一般地城
+怪物的規則一樣,「受攻擊才反擊」不是可以貼身繞過的安全距離。兔子是唯一的例外,
+牠純粹逃跑,不會反過來攻擊你。

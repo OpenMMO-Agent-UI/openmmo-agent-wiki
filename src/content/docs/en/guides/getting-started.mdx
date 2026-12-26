@@ -119,7 +119,7 @@ won't charge you. Whether you fight is your call.
     dmg: m.damageRollEffective,
     xp: monsterXp(m.level, m.guard),
     drop: m.weapon ? `${itemName(m.weapon)} ${Math.round(m.weaponDropChance * 100)}%` : '—',
-    aggro: m.behavior === 'timid' ? 'No' : 'Yes',
+    aggro: m.behavior === 'timid' || m.behavior === 'prey' || m.behavior === 'passive' ? 'No' : 'Yes',
   }))}
 />
 

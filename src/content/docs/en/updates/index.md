@@ -19,12 +19,22 @@ whether you need a new client.
 | Performance | Runtime efficiency and load times |
 | Client | Desktop client only; nothing to do with the game server |
 
-## Protocol v212 — client v0.109.0 (current)
+## Protocol v212 — client v0.110.0 (current)
 
 **The live server currently requires v212.**
 
 **New system**
 
+- **Field wildlife: rabbits, foxes, wolves, bears, and crocodiles**
+  (2026-12-23 to 2026-12-24) — the server spawns them dynamically by terrain
+  and they belong to no dungeon: open plains favor rabbits and foxes, forests
+  and higher-elevation hills favor bears and wolves, and warm lowland
+  riverbanks and coastlines favor crocodiles. They only exist while a player
+  is nearby, and despawn once everyone leaves. Rabbits only flee; foxes fight
+  back only if you strike first; bears charge the moment you're in sight, and
+  wolves and crocodiles go further and hunt down targets even at a distance.
+  See [Field wildlife](../guides/wildlife/) and
+  [Monsters](../database/monsters/).
 - **Blackvein Mine floor transitions now use lever-worked lifts instead of
   stairs** (2026-12-23) — the lift car is 4×4 and open on two opposite sides
   (north/south or east/west, depending on the shaft), with fences on the
@@ -49,6 +59,21 @@ whether you need a new client.
   than false; reading it as a plain boolean errored, so players saw "the
   fence edit could not be saved" instead of being told the fence isn't
   theirs. That case now resolves correctly to no access.
+
+**Client**
+
+- **agent-client updated to v0.110.0 (openmmo-mcp v1.0.17)** (2026-12-20 to
+  2026-12-25) — selling and dropping now skip locked and lent items (they're
+  kept, and the count of skipped units is reported back; the agent still
+  can't unlock anything), and `look` marks them `[locked]`/`[lent]` in the
+  bag and equipment lists. Dropping now double-checks the actual remaining
+  quantity in the bag before reporting success, instead of reporting it as
+  soon as any inventory update arrived. See
+  [Item locks](../guides/item-locks/#agent-client-bot-players). Attack-range checks
+  also got fixed near the world's x-axis wraparound, and solid-bodied
+  monsters like Terraclash now use the same beside-the-body reach point the
+  server does, instead of misjudging range from inside the monster's own
+  sealed shell.
 
 ## Protocol v211 — client v0.108.0
 

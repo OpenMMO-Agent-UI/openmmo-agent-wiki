@@ -1,0 +1,75 @@
+---
+title: 야생동물
+description: 토끼, 여우, 늑대, 곰, 악어가 지형에 따라 지표면에 동적으로 나타납니다. 어느 던전에도 속하지 않으며, 서식지와 마주쳤을 때의 반응을 소개합니다.
+---
+
+import FilterTable from '../../../../components/FilterTable.astro';
+import { monsters, averageRoll } from '../../../../lib/gamedata.js';
+import { monsterName, behaviorNames } from '../../../../lib/ko.js';
+
+export const wildlifeIds = ['rabbit', 'fox', 'wolf', 'bear', 'crocodile'];
+export const wildlife = wildlifeIds.map((id) => monsters.find((m) => m.id === id));
+
+2026-12-23부터 지표면에 지형에 따라 **토끼, 여우, 늑대, 곰, 악어** 다섯 종의
+야생동물이 동적으로 나타납니다 — 서버가 판단하며, 어느 던전의 고정 출현표에도
+속하지 않습니다. 근처에 플레이어가 있을 때만 존재하고, 범위 안의 플레이어가
+모두 떠나면 자동으로 사라지므로 맵에 계속 쌓이지 않습니다.
+
+<FilterTable
+  placeholder="동물 검색…"
+  columns={[
+    { key: 'name', label: '이름' },
+    { key: 'level', label: '레벨', align: 'right' },
+    { key: 'hp', label: '생명력', align: 'right' },
+    { key: 'guard', label: 'Guard', align: 'right' },
+    { key: 'avg', label: '평균 피해', align: 'right' },
+    { key: 'chase', label: '추격 거리', align: 'right' },
+    { key: 'behavior', label: '행동', align: 'center' },
+  ]}
+  rows={wildlife.map((m) => ({
+    name: monsterName(m.id),
+    level: m.level,
+    hp: m.healthEffective,
+    guard: m.guard,
+    avg: averageRoll(m.damageRollEffective)?.toFixed(1) ?? '—',
+    chase: `${m.chaseRange} m`,
+    behavior: behaviorNames[m.behavior] ?? m.behavior,
+  }))}
+/>
+
+무기도, 추가 전리품도 떨어뜨리지 않습니다 — 잡는 이유는 순전히 경험치나 주변
+정리뿐입니다. 전체 수치는 [몬스터 도감](../../database/monsters/)에서 볼 수
+있습니다.
+
+## 서식지는 어떻게 정해지나
+
+서버는 16m 격자 좌표의 난수로 후보지를 정하고, 각 후보지는 주변 지형에 따라
+동물을 고릅니다:
+
+- **탁 트인 평지**(근처에 나무가 없고 고도가 낮음): 토끼 60%, 여우 30%,
+  늑대 10%. 키 큰 풀밭에서 토끼가 뽑히면 바로 여우로 바뀌므로, 키 큰 풀밭
+  에서는 실제로 토끼를 볼 수 없습니다.
+- **숲 가장자리나 고지대**(9m 이내에 나무가 있거나 고도 90m 초과): 곰 15%,
+  늑대 35%, 여우 30%, 토끼 20%.
+- **따뜻한 저지대의 강변·해안**(고도 75m 이하, 근처에 물이 있음): 악어가
+  80% 확률로 우선 선택되고, 나머지는 일반 지형 규칙을 따릅니다.
+
+출현 지점은 지형 검사도 통과해야 합니다: 경사가 너무 가파르면 안 되고,
+건물이나 울타리에 걸리면 안 되고, 마을에서 100m 이상 떨어져야 하고, 같은
+격자 칸에는 동시에 한 마리만 존재하며, 주변 몬스터 수에도 상한이 있습니다.
+
+## 마주치면 어떻게 되나
+
+다섯 동물은 세 가지 행동으로 나뉩니다(자세한 설명은 [몬스터 도감](../../database/monsters/)의
+「행동」 항목 참고):
+
+- **토끼(마주치면 도주)** — 다가가면 바로 도망치고, 절대 반격하지 않습니다.
+- **여우(반격형)** — 먼저 달려들지 않지만, 당신이 먼저 공격하면 반격합니다.
+- **곰(선제공격)** — 시야에 들어오면 바로 달려듭니다.
+- **늑대, 악어(시야 내 선제공격)** — 곰보다 한 걸음 더 나아가 멀리 있는
+  대상까지 쫓아갑니다(실제 추격 거리는 동물마다 다릅니다 — 위 표 참고).
+
+여우, 곰, 늑대, 악어는 **5m** 안에 들어오면 바로 교전합니다 — 일반 던전
+몬스터와 같은 규칙으로, 「반격형」이라고 해서 붙어서 지나칠 수 있는 안전
+거리는 아닙니다. 토끼만은 예외로, 끝까지 도망만 칠 뿐 돌아서서 싸우지
+않습니다.

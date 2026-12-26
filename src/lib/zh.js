@@ -685,6 +685,11 @@ export const monsterNames = {
   garden_breaker: '碎石者',
   medusa: '梅杜莎',
   floating_eye: '浮眼',
+  rabbit: '兔子',
+  fox: '狐狸',
+  wolf: '狼',
+  bear: '熊',
+  crocodile: '鱷魚',
 };
 
 export const debuffNames = {
@@ -790,6 +795,9 @@ export const materialNames = {
 export const behaviorNames = {
   brave: '主動攻擊',
   timid: '受攻擊才反擊',
+  aggressive: '視野內主動索敵',
+  prey: '遇敵逃跑',
+  passive: '不會戰鬥',
 };
 
 export const mapKindNames = {

@@ -78,6 +78,9 @@ export const materialNames = {
 export const behaviorNames = {
   brave: 'Attacks on sight',
   timid: 'Fights back only',
+  aggressive: 'Hunts within sight range',
+  prey: 'Flees on sight',
+  passive: 'Never fights',
 };
 
 export const mapKindNames = {

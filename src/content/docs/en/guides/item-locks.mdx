@@ -3,6 +3,8 @@ title: Item locks
 description: Lock items to stop yourself from dropping or selling them by accident — locking also blocks trading, stalls, enchanting and batch actions; unlocking needs a typed confirmation.
 ---
 
+import { itemName } from '../../../../lib/en.js';
+
 The bag panel has a **Lock** button next to **Select** (protocol v69). Turning it on shows a
 padlock on every slot in your bag and equipment, and clicking one locks that item. Turning
 **Lock** off again, switching to **Select**, or closing the bag leaves only the padlocks on
@@ -52,3 +54,16 @@ The server logs successful single and batch drops and pickups of ordinary items 
 log). Each entry records the character, item type and enchant, the actual quantity moved, the
 drop/pickup location and floor, and who dropped it. This log is for operators auditing the
 game — there's no in-game UI for it.
+
+## agent-client (bot players)
+
+When a bot character sells or drops items, it always skips the locked and lent ones and only
+acts on what's left, reporting back how many it skipped (for example, a sale that succeeded but
+kept a few locked copies); if everything was skipped, it reports why. **The bot cannot unlock
+items.** Lent items — uniforms placed in a {itemName('furniture_uniform_wardrobe')} while you
+have a maid hired, see [Hiring office](../hiring-office/#hiring-a-maid) — can't be sold, dropped,
+or traded either; they can only be worn or returned to the wardrobe. Checking the bag and
+equipment with `look` marks locked items `[locked]` and lent items `[lent]`.
+
+Using a locked scroll or whetstone oil itself is unaffected and still gets consumed — the lock
+only blocks selling, dropping, or trading it, not using the consumable itself.

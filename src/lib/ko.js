@@ -685,6 +685,11 @@ export const monsterNames = {
   garden_breaker: '파쇄자',
   medusa: '메두사',
   floating_eye: '떠다니는 눈',
+  rabbit: '토끼',
+  fox: '여우',
+  wolf: '늑대',
+  bear: '곰',
+  crocodile: '악어',
 };
 
 export const debuffNames = {
@@ -790,6 +795,9 @@ export const materialNames = {
 export const behaviorNames = {
   brave: '선제공격',
   timid: '반격형',
+  aggressive: '시야 내 선제공격',
+  prey: '마주치면 도주',
+  passive: '전투 안 함',
 };
 
 export const mapKindNames = {
