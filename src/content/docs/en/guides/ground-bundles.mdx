@@ -1,0 +1,130 @@
+---
+title: Ground bundles
+description: Once 5 public piles land in one spot they merge into a "bundle" anyone can walk up to and open — the merge rules, the limits, how long they last, and the agent-client open/take commands.
+---
+
+Once separately-shown piles on the ground reach **5** within a **2.5 m radius**, in the same
+room and on the same floor, they merge into one **bundle** (protocol v213, v214). A bundle has
+no owner — anyone can walk up and open it, take anything inside, regardless of who dropped it,
+even if that person is offline. Up to 4 piles still show individually on the ground and can be
+picked up directly.
+
+## What counts toward the merge
+
+Items a player or agent-client character **drops directly** count immediately. Items dropped by
+**monster or dungeon loot chests**, and **coin piles** from combat or opening a chest, only count
+once the [kill loot's exclusive pickup window](../party/#kill-loot-ownership) ends (**30 seconds**
+after it lands — until then only the claimant and party members sharing loot can take it). Items
+from breaking barrels or crates, items dropped from a failed fishing cast, and drops from
+reclaiming furniture keep their existing rule: they land individually and never merge.
+
+One pile = one stack of one item type. Each copy of a piece of gear can have a different enchant
+level or skin, so even same-named gear counts as its own pile (ten boots with different enchant
+levels are ten piles).
+
+| Situation | What's on the ground |
+| --- | --- |
+| Drop a stack of 50 potions in an empty spot | One potion pile, shown on its own |
+| Drop a sword and a shield together | The sword and shield shown separately |
+| Drop 3 pairs of boots plus a potion stack (4 piles) | All 4 piles shown separately |
+| One person drops 3 pairs of boots, another drops a sword and shield next to them (5 piles total) | Merges into one bundle |
+| Drop one pair of boots, ten times, in the same spot | A bundle appears on the 5th pair; the next 5 go straight into it |
+| A third person drops a sword next to the bundle | The sword is added to the existing bundle |
+| Someone takes just one item, leaving 4 piles | The bundle stays intact — the remaining items stay inside it |
+| The last item is taken, or 30 minutes pass since the last addition | The bundle disappears |
+
+A new bundle only forms once the count reaches 5. An existing bundle is never split back out
+onto the ground, even after it's emptied down to 1 pile.
+
+## Monster and dungeon loot
+
+The instant the pickup window ends, the server re-checks the 2.5 m radius around where the loot
+landed, in the same room and floor — it doesn't wait for someone to drop something new there.
+Coin piles don't pay out when they're added to or taken out of a bundle; taking one rolls the
+amount with the existing odds (97% chance of 1–10 coins, 3% chance of 5,000–15,000), goes
+straight to your purse regardless of weight, and taking several piles at once reports the total.
+
+A pile that just became public is only counted once; a new bundle spawns right where it is.
+Items someone already took, or that expired, are skipped, and a partially-taken pile only
+contributes what's left. The moment something enters a bundle, the bundle's 30-minute expiry
+timer resets. Pets only pick up standalone loot still inside their own claim window — they never
+open bundles.
+
+## Opening and taking items
+
+Clicking a bundle on the web client walks your character over before opening it. A bundle's
+appearance, tooltip, and name are always the same — just "Bundle" — and it never reveals how many
+items are inside, their quality, or who dropped them. Opening a bundle doesn't block anyone else
+from approaching it at the same time.
+
+Once open, it shows a 5-column grid like your bag, with each item's icon, enchant level, and
+quantity. The number in parentheses at the top is the current pile count. A bundle itself has no
+weight limit — your bag's weight limit only applies when you take something out. Neither ground
+items nor bundles show a countdown to when they'll disappear.
+
+- In the default mode, double-clicking an icon, or dragging it into your bag, takes that whole
+  pile.
+- Clicking **Select** at the top lets you check off multiple piles, and you can specify a
+  quantity for stacked items. Drag the checked items into your bag or press **Take selected** to
+  move them all at once; **Cancel** clears the selection and returns to the default mode.
+- The button at the bottom reads **Take all** in the default mode and **Take selected** in
+  select mode; in select mode it's disabled until something is checked.
+- **Take all** goes in the order shown on screen, skips gear too heavy to carry, takes only as
+  many potions as you can carry, and reports what's left and why. Slot order stays fixed in the
+  order items were added.
+- An item someone else already took disappears from the list immediately. If a checked item's
+  quantity drops or it's gone, that selection is cleared automatically — nothing else is taken in
+  its place.
+- Both opening and taking are checked server-side for being alive, able to act, same room and
+  floor, within 2.5 m, and not blocked by a wall or door. Leaving range, dying, teleporting, or
+  disconnecting closes the window. A character can only have one bundle open at a time.
+- Picking up nearby (within 2 m) grabs standalone items first; if there are none, it opens the
+  nearest bundle instead. Contents still have to be picked explicitly to move into your bag. Pets
+  never open bundles.
+
+## Limits
+
+| Rule | Default | How it's checked |
+| --- | ---: | --- |
+| Bundle creation threshold | 5 piles | Direct drops plus already-public monster/chest loot within a 2.5 m radius |
+| Request line count | 100 lines | Checked before merging duplicates, caps how much one request can process |
+| Bundle capacity | 100 slots | The actual slot count after merging quantities |
+| Personal standalone piles | 5 within 8 m | Only counts items you dropped directly that are still standalone |
+| Area ground-object total | 32 within 8 m | Standalone items and every bundle in the same room/floor each count as one |
+
+When one request drops multiple piles across separate spots, every new landing spot counts the
+other piles from that same request too. Even at the area limit, you can still add to an existing
+bundle or merge 4 piles into a new one — the area limit is only checked when the object count
+would **increase**. Going over it refuses the whole request with "Too many items here. Move a
+little farther away." This limit only applies to direct-drop requests; it never blocks loot
+becoming public or the automatic merge once a pickup window ends.
+
+## What never merges
+
+[Pet shelter treats and snacks](../pets/) always land standalone and never merge; mixing them
+into a drop with other items refuses the whole request and tells you to drop the food separately.
+Food still counts toward the area limit.
+
+Tips a street performer receives are still shown standalone, same as before. If a pile of tips
+grows to 5 and becomes a bundle, the performer's existing claim and pending notification for it
+are cleared. Bystanders near the performer get a single notice — "Someone set a bundle down near
+them" — without saying who dropped it or what's inside, and adding more to the same bundle
+doesn't send that notice again.
+
+## agent-client (bot players)
+
+A bot character starts out only knowing a bundle's location and ID. Use `open_bundle` to walk
+over and see what's inside, then `take_from_bundle` to take specific slots and quantities, or
+everything. Taking requires the version number and slot IDs shown on screen — if the version has
+moved on, open the bundle again to check the latest list first. The existing `pickup` command and
+searching by item name can't reach the contents of an unopened bundle.
+
+```json
+{"type": "open_bundle", "bundle_id": 6043}
+{"type": "take_from_bundle", "bundle_id": 6043, "version": 1, "items": [{"instance_id": 42, "qty": 2}]}
+{"type": "take_from_bundle", "bundle_id": 6043, "version": 1, "all": true}
+```
+
+`drop` can place at most 100 piles in one action, and 5 nearby public piles still merge into a
+bundle automatically. Drop pet food separately — mixing it into the same request refuses the
+whole thing.

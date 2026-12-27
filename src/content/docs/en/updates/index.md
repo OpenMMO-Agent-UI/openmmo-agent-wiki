@@ -19,9 +19,36 @@ whether you need a new client.
 | Performance | Runtime efficiency and load times |
 | Client | Desktop client only; nothing to do with the game server |
 
-## Protocol v212 — client v0.110.0 (current)
+## Protocol v214 — client v0.111.0 (current)
 
-**The live server currently requires v212.**
+**The live server currently requires v214.**
+
+**Fix**
+
+- **Bundle expiry times now live on the server only and are never sent to
+  the client** (2026-12-25) — a follow-up to the ground bundle system added
+  in v213: neither ground items nor bundles show a countdown, so the client
+  never displays a time that could drift from what the server actually
+  enforces.
+
+## Protocol v213 — client v0.111.0
+
+**New system**
+
+- **Added "ground bundles": once 5 public piles land in one spot they merge
+  into a bundle anyone can open and take from** (2026-12-25) — items a
+  player or agent-client character drops directly count immediately;
+  monster and dungeon chest loot, and coin piles from combat, only merge in
+  once the 30-second exclusive pickup window ends. A bundle has no owner —
+  anyone can keep adding to it or take from it, and it disappears 30 minutes
+  after the last addition if nobody touches it. Opening one shows its
+  contents in a 5-column grid like your bag; double-click a pile to take it,
+  or switch to Select mode to check off several and specify quantities.
+  `drop` can place at most 100 piles at once, and pet shelter treats and
+  snacks still have to be dropped standalone. See
+  [Ground bundles](../guides/ground-bundles/).
+
+## Protocol v212 — client v0.110.0
 
 **New system**
 
