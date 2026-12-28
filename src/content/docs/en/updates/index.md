@@ -23,13 +23,41 @@ whether you need a new client.
 
 **The live server currently requires v214.**
 
+**Balance**
+
+- **The playable class roster was cut from 14 to 8** (2026-12-26) — Samurai,
+  Monk, Archaeologist, Healer, Wizard and Tourist were removed from character
+  creation; new characters can now only pick Knight, Barbarian, Caveman,
+  Valkyrie, Ranger, Priest, Rogue or Bard. The stat modifiers themselves
+  didn't change, existing characters are unaffected, and no NPC currently
+  wears any of the six removed classes either. See
+  [Character and attributes](../guides/character/).
+
 **Fix**
 
+- **Wet footprints now show up correctly in dungeons and across floor
+  changes (stairs, house upper storeys)** (2026-12-22 to 2026-12-26) — every
+  dungeon floor sits below sea level, so the old underwater check wrongly
+  treated the whole floor as submerged and hid every print; the check now
+  only runs above ground, and each print records the floor range it belongs
+  to so it's compared against the floor you're currently viewing instead of
+  bleeding through stairs or between storeys.
 - **Bundle expiry times now live on the server only and are never sent to
   the client** (2026-12-25) — a follow-up to the ground bundle system added
   in v213: neither ground items nor bundles show a countdown, so the client
   never displays a time that could drift from what the server actually
   enforces.
+- **Monsters on or boarding a mine lift no longer walk a stale path after it
+  departs** (2026-12-26) — monsters riding the departing car are still moved
+  to the nearest exit; monsters mid-boarding, or with a remaining path that
+  crosses the lift, now recompute their path next AI tick from the last
+  position the server confirmed.
+- **Monsters no longer repeat the same unreachable attack-position search
+  when a fence or wall blocks the line to their target** (2026-12-26) — each
+  target now gets a single search capped at 2,000 expanded nodes, and a new
+  attack position is only picked again once the line of attack opens up;
+  the failed-path cache now holds for 60 seconds instead of 10, and a
+  passability change only clears the cache entries it actually affects.
 
 ## Protocol v213 — client v0.111.0
 

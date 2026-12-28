@@ -11,29 +11,39 @@ const HIT_DIE = {
   merchant: 4, guard: 10, maid: 4,
 };
 
-/** doc/COMBAT.md. Some classes adjust differently by gender. */
+/**
+ * doc/COMBAT.md. Some classes adjust differently by gender.
+ * shared/src/character.rs `is_player_selectable` restricts creation to these
+ * eight as of the "Restrict player-selectable classes to playable eight" change
+ * (2026-12-26) — doc/COMBAT.md's own class table hasn't caught up with that yet.
+ */
 export const classes = [
   { id: 'barbarian', en: 'Barbarian', zh: '蠻族', variants: { M: [3, 0, 2, -2, -2, -1], F: [2, 1, 1, -2, -1, -1] } },
   { id: 'caveman', en: 'Caveman', zh: '穴居人', variants: { M: [2, 0, 2, -2, 0, -2], F: [1, 1, 1, -2, 1, -2] } },
   { id: 'knight', en: 'Knight', zh: '騎士', variants: { M: [1, -1, 1, -1, 0, 0], F: [0, 0, 0, -1, 1, 0] } },
   { id: 'valkyrie', en: 'Valkyrie', zh: '女武神', adjust: [2, 1, 1, -1, -2, -1] },
   { id: 'ranger', en: 'Ranger', zh: '遊俠', adjust: [1, 2, 0, -1, 0, -2] },
-  { id: 'samurai', en: 'Samurai', zh: '武士', adjust: [1, 0, 2, -1, 0, -2] },
-  { id: 'monk', en: 'Monk', zh: '武僧', adjust: [-1, 2, 0, -1, 2, -2] },
   { id: 'priest', en: 'Priest', zh: '祭司', adjust: [-1, -1, 1, -1, 3, -1] },
-  { id: 'archaeologist', en: 'Archaeologist', zh: '考古學家', adjust: [-1, 1, 0, 2, 1, -3] },
-  { id: 'healer', en: 'Healer', zh: '治療者', adjust: [-2, -1, 1, 1, 2, -1] },
   { id: 'rogue', en: 'Rogue', zh: '盜賊', adjust: [-1, 3, 0, 1, -1, -2] },
-  { id: 'wizard', en: 'Wizard', zh: '法師', adjust: [-2, 0, -1, 3, 2, -2] },
-  { id: 'tourist', en: 'Tourist', zh: '觀光客', adjust: [-1, 0, -1, 1, -1, 2] },
   { id: 'bard', en: 'Bard', zh: '吟遊詩人', adjust: [-2, 2, -1, 0, -1, 2] },
 ].map((c) => ({ ...c, hitDie: HIT_DIE[c.id] }));
 
-/** NPC-only. Players cannot pick these. */
+/**
+ * NPC-only or no longer player-selectable. Players cannot pick these at
+ * creation. Merchant/Guard/Maid are worn by current NPCs; the other six were
+ * removed from character creation by the 2026-12-26 class restriction above
+ * and, as of this writing, aren't worn by any NPC either.
+ */
 export const hiddenClasses = [
   { id: 'merchant', en: 'Merchant', zh: '商人', adjust: [-2, 0, -1, 1, -1, 3], hitDie: HIT_DIE.merchant, who: 'Rica' },
   { id: 'guard', en: 'Guard', zh: '衛兵', adjust: [2, 0, 2, -2, -1, -1], hitDie: HIT_DIE.guard, who: 'Karl' },
   { id: 'maid', en: 'Maid', zh: '女僕', adjust: [-2, 1, -1, -1, 1, 2], hitDie: HIT_DIE.maid, who: 'Miriel, Cocoly' },
+  { id: 'samurai', en: 'Samurai', zh: '武士', adjust: [1, 0, 2, -1, 0, -2], hitDie: HIT_DIE.samurai },
+  { id: 'monk', en: 'Monk', zh: '武僧', adjust: [-1, 2, 0, -1, 2, -2], hitDie: HIT_DIE.monk },
+  { id: 'archaeologist', en: 'Archaeologist', zh: '考古學家', adjust: [-1, 1, 0, 2, 1, -3], hitDie: HIT_DIE.archaeologist },
+  { id: 'healer', en: 'Healer', zh: '治療者', adjust: [-2, -1, 1, 1, 2, -1], hitDie: HIT_DIE.healer },
+  { id: 'wizard', en: 'Wizard', zh: '法師', adjust: [-2, 0, -1, 3, 2, -2], hitDie: HIT_DIE.wizard },
+  { id: 'tourist', en: 'Tourist', zh: '觀光客', adjust: [-1, 0, -1, 1, -1, 2], hitDie: HIT_DIE.tourist },
 ];
 
 export const races = [
