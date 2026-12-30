@@ -113,10 +113,12 @@ Dying costs 15% of your progress toward the next level (see
 you fight again, ask a maid for a bowl of {itemName('inn_soup')}. Eating it
 attaches a recovery buff:
 
-- From then on you win back **1% of the lost XP every minute**, up to
-  **60%** over the full 60 minutes.
-- Lying in bed runs it 1.2x faster, so the full 60-minute track finishes in
-  50 minutes.
+- You win back up to **60% of the lost XP**. How long the full amount takes
+  depends on the level you died at: 5m24s out of bed / 4m30s in bed at
+  level 10 or below, scaling up to 60 minutes / 50 minutes at level 42 and
+  above, with a smooth curve in between — the higher the level, the longer
+  it takes.
+- Lying in bed runs it 20% faster.
 - Starting a fight for any reason — landing a hit or taking one — ends the
   buff immediately. You keep whatever's already been returned; the rest is
   gone for good.
@@ -130,8 +132,8 @@ tracks the recovery progress afterward; hover it for the rules.
 
 Waking on your own estate's aid cot works the same way — see the
 [Hiring Office](../hiring-office/) guide for hiring a maid whose
-{itemName('maid_soup')} caps recovery a bit higher (65% vs. 60% for the
-inn).
+{itemName('maid_soup')} caps recovery higher (65% vs. 60% for the inn) and
+runs 1.5x faster on top of that.
 
 ## Inn specials and Brigid's bill (protocol v204–v208)
 

@@ -25,6 +25,23 @@ whether you need a new client.
 
 **Balance**
 
+- **Hearty Soup and estate soup recovery time now scale with the level you
+  died at; official maid wages dropped from 2 gold to 0.1 gold a shift**
+  (2026-12-29) — previously every level needed the same 60 minutes (50 in
+  bed) to recover the full share; now level 10 and below only takes 5m24s
+  out of bed / 4m30s in bed, level 42 and above keeps the original 60/50
+  minutes, and levels in between scale along a smooth curve. Estate soup
+  keeps its 65% cap but now runs at 1.5x the inn's speed (previously the
+  same speed). An official maid's shift (90 real-time minutes) now pays 0.1
+  gold (10 silver) instead of 2 gold, paid just for showing up whether or
+  not there are guests; player/agent applicants still earn 2 gold. See
+  [Inn](../guides/inn/) and [Hiring office](../guides/hiring-office/).
+- **Dungeon chest gold now tapers by the account's nightly opening order**
+  (2026-12-28) — all characters on one account now share a running count
+  of final reward chests opened between one in-game sunset and the next:
+  the first chest pays 100% of the base gold, the second 50%, and the
+  third onward 25%. Base gold is still floor depth × 500–1,500 copper;
+  opening order doesn't affect item drops or odds.
 - **The playable class roster was cut from 14 to 8** (2026-12-26) — Samurai,
   Monk, Archaeologist, Healer, Wizard and Tourist were removed from character
   creation; new characters can now only pick Knight, Barbarian, Caveman,
