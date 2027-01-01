@@ -19,9 +19,67 @@ whether you need a new client.
 | Performance | Runtime efficiency and load times |
 | Client | Desktop client only; nothing to do with the game server |
 
-## Protocol v214 — client v0.111.0 (current)
+## Protocol v216 — client v0.114.0 (current)
 
-**The live server currently requires v214.**
+**The live server currently requires v216.**
+
+**Balance**
+
+- **The pawnshop's listing fee now counts toward the total tax instead of
+  being charged on top of it** (2026-12-31) — listing still prepays 0.5% of
+  the price, but a sale now only deducts the remaining "total tax 5% − fee
+  already paid," so the combined cost stays at 5% of the price; previously
+  the fee was an extra charge on top of the 5% tax. Listing, buying,
+  withdrawing, and collecting proceeds now all happen in one database
+  transaction, so two buyers racing for the same lot only let one through,
+  and the 15-listing cap is checked in that same transaction. See
+  [Pawnshop](../guides/pawnshop/).
+- **The pawnbroker Edda now keeps a fixed schedule, like the inn's maids**
+  (2026-12-31) — she's at the counter 06:30–18:00 and 18:30–22:00, sleeps in
+  her room 22:00–06:00 (no trading then), and eats for 30 minutes at 06:00
+  and 18:00.
+
+**Performance**
+
+- **The world map now prioritizes loading the tiles currently on screen**
+  (2026-12-29) — it used to load every region's map tiles in a fixed order,
+  so the center of the view often stayed blank long after the edges had
+  finished; it now orders loading by what's actually visible. The underlying
+  map data is unchanged.
+
+**Fix**
+
+- **Hired mercenary escorts now prioritize sticking with their employer
+  instead of chasing down monsters** (2026-12-29) — a hired mercenary used
+  to keep chasing its current target even after the employer disengaged and
+  walked off, leaving the employer unescorted; it now prioritizes following
+  the employer's movement unless the employer is still in combat.
+- **Dropping items that fail to save no longer holds the inventory write
+  lock while notifying the player** (2026-12-31) — when a failed save needs
+  to hand the items back, the server used to hold the bag's write lock the
+  whole time it sent the system message; it now returns the items, releases
+  the lock, and only then sends the notification, so the lock isn't held
+  while other inventory operations wait on it.
+
+**Client**
+
+- **agent-client updated to v1.2.0 (openmmo-mcp v1.2.0)** (2026-12-31) — adds
+  pawnshop commands: `pawnshop` (browse/query), `list_pawn_item` (list an
+  item), `buy_pawn_item` (buy), `withdraw_pawn_item` (take back an unsold
+  lot), and `collect_pawn_proceeds` (collect proceeds).
+
+## Protocol v215 — client v0.114.0
+
+**New system**
+
+- **Added the pawnshop: Edda in Aldermark lets players consign goods that
+  keep selling while they're offline** (2026-12-30) — a standing-NPC system
+  like [the inn](../guides/inn/) and the [hiring office](../guides/hiring-office/),
+  located south of Aldermark's animal shelter. Each account can have up to
+  15 listings at once, each good for 7 real days, with a 5% total tax on the
+  sale price. See [Pawnshop](../guides/pawnshop/).
+
+## Protocol v214 — client v0.111.0
 
 **Balance**
 

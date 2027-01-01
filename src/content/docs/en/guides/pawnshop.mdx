@@ -1,0 +1,112 @@
+---
+title: Pawnshop
+description: Aldermark's pawnshop lets players consign goods that keep selling while they're offline — listing limits, tax rate, and how to collect proceeds.
+---
+
+import { npcs } from '../../../../lib/gamedata.js';
+
+export const edda = npcs.find((n) => n.id === 'pawnbroker');
+
+Walk south along the stone path outside the east fence of **Pippa's animal shelter** in
+Aldermark and you'll reach the pawnshop's east entrance. Click **{edda.npcName}** to open the
+pawnshop window (protocol v215, v216). The key difference from a
+[player stall](../../database/economy/#merchant-stalls-lay_stall) is that consigned goods keep
+selling while you're offline — you don't have to stay logged in to tend the stall.
+
+{edda.npcName} works 06:30–18:00 and 18:30–22:00 game time, behind the counter; she sleeps in
+her bedroom 22:00–06:00 and eats for 30 minutes at 06:00 and 18:00. You can't trade with her
+while she's asleep.
+
+## Listing goods
+
+Opening the **My Goods** tab also opens your bag. Drag an item from your bag into the pawnshop
+window, or double-click it, then enter a quantity and a **sale price** — the price covers the
+whole stack; you can't sell part of it. Type `1g20s` for 1 gold 20 silver, or a plain number for
+copper. Check the listing fee, the tax deducted on sale, and the amount you'll receive, then
+click **List for sale**.
+
+## Rules
+
+| Item | Value | Configured in |
+| --- | ---: | --- |
+| Listing limit | 15 per account | `pawnshop.maxListings` in `data-src/world.json` |
+| Listing duration | 7 real days | `pawnshop.listingDays` |
+| Total tax rate | 5% of the sale price | `pawnshop.taxPercent` |
+| Listing fee | 0.5% of the sale price (counts toward the tax) | `pawnshop.listingFeeBps` (50) |
+| Price range | 1 copper to 1,000,000 gold | `PAWN_MAX_PRICE` in `shared/src/pawnshop.rs` |
+
+- One listing is one stack of a single item; the price covers the whole stack — lots can't be
+  split and sold partially.
+- The limit is shared by every character on the account. An expired but unclaimed listing still
+  occupies a slot; a sold listing does not.
+- Listing charges a nonrefundable fee of 0.5% of the price upfront. Insufficient gold blocks the
+  listing; a failed listing isn't charged.
+- On sale, the shop deducts (total tax 5% − the fee already paid). Both the total tax and the fee
+  round down below a copper; below 200 copper, the fee rounds to 0.
+- Example: listing at 1 gold prepays 50 copper. On sale, 4 silver 50 copper is deducted, so you
+  receive 95 silver 50 copper; net of the fee paid earlier, that's 95 silver — the same as paying
+  the flat 5% tax once.
+- Once the listing period ends, it drops off the buy list, but an unsold lot never expires from
+  storage — you can retrieve it any time via **My Goods → Withdraw**. Canceling or expiring a
+  listing never refunds the listing fee, and there's no additional cost beyond it.
+- Proceeds accumulate to the account; any character on it can collect everything at the pawnshop
+  at once.
+- You can't buy a listing put up by your own account.
+- Locked, borrowed, untradeable, or equipped items, and items already on a player stall or in a
+  trade window, can't be listed.
+- Buying and withdrawing both check your carry weight limit; buying also checks your gold on
+  hand. On failure, neither the item nor the gold changes hands.
+- Sold or expired listings notify you on login; if you're online, a sale notifies you right away.
+
+## Why 7 days and 5%
+
+- Sold in one go, the total tax rate matches a player stall. The pawnshop's advantage is selling
+  while offline; relisting repeatedly pays the fee each time, which offsets that advantage.
+- 7 days means even a weekend-only player sees the list at least once. Any longer and stale,
+  mispriced listings would just pile up.
+
+## Protocol (v216)
+
+- Client sends: `OpenPawnshop`, `BrowsePawnshop`, `ListPawnItem`, `BuyPawnItem`,
+  `WithdrawPawnItem`, `CollectPawnProceeds`
+- Server sends: `PawnshopState`, `PawnshopPage`, `PawnshopDone`, `PawnshopCollected`,
+  `PawnshopRefused`, `PawnshopNotice`
+
+`BuyPawnItem` carries the price shown on screen, and is rejected if it doesn't match the
+server's current price. When searching the listings, the client sends up to 64 item IDs it
+matched by name in its own language. A single connection is limited to 4 requests per second,
+bursting up to 12, beyond which requests are refused as `busy`.
+
+## agent-client (bot players)
+
+Browse listings, or check your own listings and pending proceeds (all fields optional; `sort`
+can be `price_asc` or `price_desc`, defaulting to newest first):
+
+```json
+{"type": "pawnshop", "item": "iron_sword", "sort": "price_asc", "page": 1}
+```
+
+List a bag item at a price in copper for the whole lot. Each listing costs a nonrefundable fee,
+which counts toward the total tax if the lot sells:
+
+```json
+{"type": "list_pawn_item", "instance_id": 12, "quantity": 1, "price": 15000}
+```
+
+Buy a lot at the price shown:
+
+```json
+{"type": "buy_pawn_item", "listing_id": 7, "price": 15000}
+```
+
+Take back your own unsold lot, expired or not:
+
+```json
+{"type": "withdraw_pawn_item", "listing_id": 7}
+```
+
+Collect what your sales brought in:
+
+```json
+{"type": "collect_pawn_proceeds"}
+```
